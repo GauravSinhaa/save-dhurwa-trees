@@ -160,6 +160,15 @@ export default function HomePage() {
 
           <div className="pt-1 flex flex-wrap items-center gap-3">
             <Link
+              href="/victory"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-gray-950 font-extrabold text-xs transition-colors shadow-sm"
+            >
+              <span>
+                {language === "hi" ? "✨ हमारी उपलब्धि पेज देखें" : "✨ View Full Victory Milestone"}
+              </span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
               href="/news"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-950 font-bold text-xs hover:bg-emerald-50 transition-colors shadow-sm"
             >

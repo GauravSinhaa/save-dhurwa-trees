@@ -26,6 +26,7 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
 
   const navLinks = [
+    { href: "/victory", label: language === "hi" ? "✨ जीत व उपलब्धि" : "✨ Victory Milestone", icon: Trees, victoryHighlight: true },
     { href: "/dashboard", label: language === "hi" ? "🌳 राँची ट्री डैशबोर्ड" : "🌳 Ranchi Tree Dashboard", icon: BarChart3, highlight: true },
     { href: "/", label: t.nav.home, icon: Trees },
     { href: "/project", label: t.nav.project, icon: AlertTriangle },
@@ -119,15 +120,20 @@ export const Navbar: React.FC = () => {
             {navLinks.map((link) => {
               const active = pathname === link.href;
               const isHighlight = (link as any).highlight;
+              const isVictory = (link as any).victoryHighlight;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-                    isHighlight
+                    isVictory
                       ? active
-                        ? "bg-red-600 text-white font-bold shadow-md ring-2 ring-red-400"
-                        : "bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-500/50 shadow-sm animate-pulse"
+                        ? "bg-amber-400 text-gray-950 font-bold shadow-md ring-2 ring-amber-200"
+                        : "bg-amber-400/90 hover:bg-amber-300 text-gray-950 font-bold shadow-sm"
+                      : isHighlight
+                      ? active
+                        ? "bg-emerald-600 text-white font-bold shadow-md ring-2 ring-emerald-300"
+                        : "bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 border border-emerald-400/50 shadow-sm"
                       : active
                       ? "bg-[#2d6a4f] text-white shadow-sm"
                       : "text-gray-200 hover:text-white hover:bg-[#2d6a4f]/50"

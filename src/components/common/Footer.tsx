@@ -83,6 +83,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/victory" className="text-amber-300 hover:text-amber-200 font-semibold transition-colors">
+                  ✨ Civic Victory Milestone (Zero Tree Felling)
+                </Link>
+              </li>
+              <li>
                 <Link href="/news" className="hover:text-emerald-400 transition-colors">
                   Chronological Updates & Orders
                 </Link>
