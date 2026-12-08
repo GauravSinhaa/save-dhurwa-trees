@@ -20,6 +20,7 @@ import {
   Clock,
   Sparkles,
   BookOpen,
+  Share2,
 } from "lucide-react";
 
 export default function VictoryPage() {
@@ -36,6 +37,8 @@ Cities do not have to liquidate decades-old ecological capital to build modern i
 
 Verified Milestone & Official Records:
 https://save-dhurwa-trees.vercel.app/victory`;
+
+  const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareableStatement)}`;
 
   const handleCopyStatement = () => {
     navigator.clipboard.writeText(shareableStatement);
@@ -126,6 +129,16 @@ https://save-dhurwa-trees.vercel.app/victory`;
               <ShieldCheck className="w-4 h-4 text-emerald-700" />
               <span>{isHi ? "आधिकारिक समाचार रिपोर्ट देखें" : "Verify Official News Report"}</span>
               <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+
+            <a
+              href={whatsappShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-gray-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg"
+            >
+              <Share2 className="w-4 h-4 text-gray-950" />
+              <span>{isHi ? "व्हाट्सएप पर शेयर करें" : "Share on WhatsApp"}</span>
             </a>
 
             <Link
