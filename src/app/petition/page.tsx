@@ -131,6 +131,28 @@ export default function PublicPetitionPage() {
         </p>
       </div>
 
+      {/* Latest Verified Update Strip (8 Dec 2026) */}
+      <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="space-y-1">
+          <span className="inline-flex items-center gap-1.5 font-black uppercase tracking-wider text-emerald-900 bg-emerald-200 px-2.5 py-0.5 rounded-full text-[10px]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800" />
+            <span>Verified Update • 8 Dec 2026</span>
+          </span>
+          <p className="text-emerald-950 font-semibold leading-relaxed">
+            On 8 Dec 2026 at Project Bhawan, Jharkhand RCD Principal Secretary Sunil Kumar directed that{" "}
+            <strong>not a single tree will be cut</strong> in the Dhurwa–Naya Sarai smart road project, ordering trees to be adjusted within footpaths and dividers. The petition remains open while citizens await the formal revised DPR &amp; tender corrigendum.
+          </p>
+        </div>
+        <a
+          href="https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3.5 py-2 rounded-xl bg-[#1b4332] text-white font-bold shrink-0 hover:bg-[#2d6a4f] transition-colors self-start sm:self-auto"
+        >
+          Read Report ↗
+        </a>
+      </div>
+
       {/* Featured Live Change.org Petition Hero Banner (750+ Signatures) */}
       <div className="bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 text-gray-950 p-6 sm:p-8 rounded-3xl shadow-xl border-2 border-amber-400 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-950/20 pb-4">

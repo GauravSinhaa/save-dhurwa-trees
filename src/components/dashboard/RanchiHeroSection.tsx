@@ -142,8 +142,31 @@ export const RanchiHeroSection: React.FC<RanchiHeroSectionProps> = ({
             <strong className="text-white underline decoration-red-500 decoration-2 font-bold">
               34,000 mature heritage trees
             </strong>{" "}
-            in Ranchi between 2019 and 2025. HEC and Dhurwa are the latest frontline, but the crisis spans every corner of the capital.
+            in Ranchi between 2019 and 2025. While HEC and Dhurwa were the latest frontline,{" "}
+            <strong className="text-emerald-300 font-bold">
+              on 8 Dec 2026 Jharkhand RCD directed that not a single tree will be cut along the 8.209 km Dhurwa smart road
+            </strong>{" "}
+            — citizen monitoring now tracks citywide canopy protection and formal revised DPR disclosure.
           </p>
+
+          {/* Verified 8 Dec 2026 Directive Pill */}
+          <div className="bg-emerald-900/60 border border-emerald-400/50 rounded-2xl p-3.5 text-xs text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 backdrop-blur-md">
+            <div className="flex items-start sm:items-center gap-2">
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 mt-1 sm:mt-0"></span>
+              <span>
+                <strong className="text-emerald-300">VERIFIED UPDATE (8 Dec 2026):</strong> RCD Principal Secretary Sunil Kumar ordered at Project Bhawan that <strong>zero trees will be cut</strong> in the Dhurwa–Naya Sarai smart road project (trees to be kept in footpaths &amp; dividers; revised written DPR awaited).
+              </span>
+            </div>
+            <a
+              href="https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:text-amber-200 font-bold inline-flex items-center gap-1 shrink-0 underline"
+            >
+              <span>Source Report</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
 
         {/* 4 Big KPI Cards */}

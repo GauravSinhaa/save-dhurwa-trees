@@ -583,10 +583,46 @@ export const initialProjectDocuments: ProjectDocument[] = [
       "Includes resident doctors, professors, university students, and local RWAs.",
     ],
   },
+  {
+    id: "doc-008",
+    title:
+      "Verified Official Review Directive: Zero Tree Felling in Dhurwa Smart Road Project (8 Dec 2026)",
+    document_type: "MEDIA_REPORT",
+    issuing_authority:
+      "Principal Secretary Sunil Kumar, Road Construction Department (RCD), Govt of Jharkhand (Reported by Lagatar, Prabhat Khabar & Kashish News)",
+    publication_date: "2026-12-08",
+    verification_status: "OFFICIAL_VERIFIED",
+    summary:
+      "During a state-level review meeting at Project Bhawan on 8 Dec 2026, RCD Principal Secretary Sunil Kumar directed engineers not to cut a single tree along the 8.209 km Vivekananda School More to Naya Sarai Ring Road corridor, instructing that trees be preserved within footpaths and dividers instead of cutting ~1,600 previously flagged trees.",
+    source_url:
+      "https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers",
+    page_count: 1,
+    uploaded_at: "2026-12-08T19:30:00Z",
+    statutory_ref: "Project Bhawan State-Level RCD Review Meeting (08-Dec-2026)",
+    key_findings: [
+      "Explicit directive issued at Project Bhawan: Not a single tree will be cut along the 8.209 km Dhurwa–Naya Sarai smart road corridor.",
+      "Reverses prior provisions flagging ~1,600 trees in the project (and broader corridor concerns covering ~7,000 trees).",
+      "Engineers directed to incorporate existing roadside trees into footpaths and road dividers.",
+      "Citizen groups continue monitoring for publication of the revised DPR and formal SHAJ tender corrigendum.",
+    ],
+  },
 ];
 
 // Chronological project updates & news
 export const initialUpdates: ProjectUpdate[] = [
+  {
+    id: "update-000",
+    headline:
+      "Verified Update: Jharkhand Road Construction Dept Directs 'Not a Single Tree Will Be Cut' in Dhurwa Smart Road Project",
+    date: "2026-12-08",
+    category: "OFFICIAL_ANNOUNCEMENT",
+    verification_status: "VERIFIED",
+    summary:
+      "During a state-level review meeting at Project Bhawan on December 8, 2026, Road Construction Department Principal Secretary Sunil Kumar explicitly directed engineers that not a single tree will be cut along the 8.209 km Vivekananda School More–High Court–Vidhan Sabha–Naya Sarai Ring Road corridor. Earlier provisions had flagged ~1,600 trees; authorities are now instructed to adjust and preserve all trees within footpaths and road dividers while awaiting formal revised DPR disclosure.",
+    source_name: "Lagatar, Prabhat Khabar & Kashish News (Project Bhawan Review)",
+    source_url:
+      "https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers",
+  },
   {
     id: "update-001",
     headline:

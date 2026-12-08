@@ -51,6 +51,7 @@ export default function DocumentsTransparencyPage() {
     if (url.includes("campa.nic.in")) return "Open National CAMPA Portal";
     if (url.includes("fsi.nic.in")) return "Open FSI Portal (fsi.nic.in)";
     if (url.includes("ebird.org")) return "Open eBird Avian Database";
+    if (url.includes("lagatar.in") || url.includes("prabhatkhabar.com") || url.includes("kashishnews.com")) return "Read Verified Media Report";
     if (url.includes("change.org") || url.includes("c.org")) return "Sign Citizen Petition (Change.org)";
     return "Open Official Verification Source";
   };

@@ -56,10 +56,10 @@ export const Navbar: React.FC = () => {
           </span>
         </div>
         <span className="hidden md:inline text-emerald-600">•</span>
-        <span className="text-gray-300">
+        <span className="text-emerald-200 font-medium">
           {language === "hi"
-            ? "7,000 प्रभावित वृक्षों की संख्या मीडिया द्वारा अनुमानित है (सत्यापन प्रतीक्षित)"
-            : "~7,000 affected trees figure is a reported estimate pending official survey."}
+            ? "✅ अपडेट (8 दिसम्बर 2026): पथ निर्माण विभाग ने धुर्वा स्मार्ट रोड में एक भी पेड़ न काटने व फुटपाथ-डिवाइडर में बचाने का निर्देश दिया है (संशोधित DPR प्रतीक्षित)।"
+            : "✅ Update (8 Dec 2026): Jharkhand RCD directed that NOT a single tree will be cut in the Dhurwa smart road corridor (trees to be kept in footpaths & dividers; revised DPR awaited)."}
         </span>
       </div>
 

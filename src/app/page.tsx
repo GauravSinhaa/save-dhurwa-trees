@@ -127,6 +127,69 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Verified Major Update Banner (8 Dec 2026) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div className="bg-gradient-to-r from-emerald-950 via-[#123828] to-emerald-900 text-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-400/60 shadow-2xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400 text-emerald-950 text-xs font-black uppercase tracking-wider shadow-sm">
+              <ShieldCheck className="w-4 h-4" />
+              <span>
+                {language === "hi"
+                  ? "सत्यापित आधिकारिक अपडेट • 8 दिसम्बर 2026"
+                  : "Verified Official Update • 8 Dec 2026"}
+              </span>
+            </div>
+            <span className="text-[11px] font-semibold text-emerald-200 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+              {language === "hi"
+                ? "स्रोत: प्रभात खबर, लगातार एवं कशिश न्यूज़ (प्रोजेक्ट भवन समीक्षा)"
+                : "Verified via Lagatar, Prabhat Khabar & Kashish News"}
+            </span>
+          </div>
+
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            {language === "hi"
+              ? "🌳 बड़ी राहत: धुर्वा 8.209 किमी स्मार्ट रोड निर्माण में एक भी पेड़ नहीं काटा जाएगा"
+              : "🌳 Major Update: Trees Will Not Be Cut on the Dhurwa Smart Road Corridor"}
+          </h2>
+
+          <p className="text-xs sm:text-sm text-emerald-100/95 leading-relaxed max-w-4xl">
+            {language === "hi"
+              ? "8 दिसम्बर 2026 को प्रोजेक्ट भवन में राज्य स्तरीय समीक्षा बैठक के दौरान पथ निर्माण विभाग (RCD) के प्रधान सचिव सुनील कुमार ने स्पष्ट निर्देश दिया है कि विवेकानंद स्कूल मोड़ से हाईकोर्ट व नया विधानसभा होते हुए नया सराय रिंग रोड तक बनने वाली स्मार्ट सड़क के लिए एक भी पेड़ नहीं काटा जाएगा। पेड़ों को काटने के बजाय उन्हें फुटपाथ और रोड डिवाइडर में समायोजित किया जाएगा। संशोधित डीपीआर और आधिकारिक टेंडर शुद्धिपत्र प्रकाशित होने तक नागरिकों की निगरानी जारी रहेगी।"
+              : "At a state-level review meeting at Project Bhawan on 8 December 2026, Jharkhand Road Construction Department Principal Secretary Sunil Kumar instructed engineers that NOT a single tree will be cut along the 8.209 km Vivekananda School More–High Court–Vidhan Sabha–Naya Sarai Ring Road corridor. Trees are to be preserved and incorporated into footpaths and road dividers instead. Citizen verification continues until the revised DPR and formal tender corrigendum are publicly disclosed."}
+          </p>
+
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-950 font-bold text-xs hover:bg-emerald-50 transition-colors shadow-sm"
+            >
+              <span>
+                {language === "hi" ? "समयरेखा और अपडेट देखें" : "View Full Timeline & Updates"}
+              </span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href="https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 font-semibold text-xs border border-emerald-400/40 transition-colors"
+            >
+              <span>{language === "hi" ? "लगातार न्यूज़ रिपोर्ट पढ़ें" : "Read Lagatar News Report"}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://www.prabhatkhabar.com/state/jharkhand/ranchi/no-trees-cut-for-ranchi-smart-road-project-official-orders-protection"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 font-semibold text-xs border border-emerald-400/40 transition-colors"
+            >
+              <span>{language === "hi" ? "प्रभात खबर रिपोर्ट" : "Prabhat Khabar Report"}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Why This Matters: 4 Evidence Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="text-center max-w-3xl mx-auto mb-10">

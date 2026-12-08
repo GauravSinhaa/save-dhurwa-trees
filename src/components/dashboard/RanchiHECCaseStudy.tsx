@@ -42,9 +42,9 @@ export const RanchiHECCaseStudy: React.FC = () => {
       <div className="relative z-10 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-              <span>In-Depth Spotlight Case Study (01 / 15 Hotspots)</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Update (8 Dec 2026): Zero Felling Directed • Revised DPR Awaited</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
               {caseStudy.title}
@@ -88,14 +88,14 @@ export const RanchiHECCaseStudy: React.FC = () => {
             <span className="text-[10px] text-gray-400">Vivekananda to Naya Sarai</span>
           </div>
 
-          <div className="bg-red-950/80 p-3.5 rounded-2xl border border-red-500/40 text-center">
-            <span className="text-[10px] font-bold text-red-300 uppercase tracking-wider block">
-              Trees Under Threat
+          <div className="bg-emerald-950/80 p-3.5 rounded-2xl border border-emerald-400/50 text-center">
+            <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider block">
+              Protected by Directive
             </span>
-            <span className="text-2xl font-black text-red-400 mt-1 block">
+            <span className="text-2xl font-black text-emerald-400 mt-1 block">
               ~{caseStudy.stats.trees_at_risk.toLocaleString()}
             </span>
-            <span className="text-[10px] text-red-300">Estimated corridor impact</span>
+            <span className="text-[10px] text-emerald-200">Zero cutting ordered (8 Dec)</span>
           </div>
 
           <div className="bg-white/10 p-3.5 rounded-2xl border border-white/10 text-center">

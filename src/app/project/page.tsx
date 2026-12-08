@@ -43,6 +43,17 @@ export default function DhurwaProjectPage() {
 
   const facts: ProjectFact[] = [
     {
+      id: "f0",
+      title: "Latest Official Directive on Tree Felling (8 Dec 2026)",
+      reportedValue: "ZERO Tree Felling Directed — Trees Incorporated Into Footpaths & Dividers",
+      source: "RCD Principal Secretary Sunil Kumar (Project Bhawan Review), reported by Lagatar, Prabhat Khabar & Kashish News",
+      date: "2026-12-08",
+      verificationStatus: "VERIFIED_OFFICIAL",
+      documentRef: "Project Bhawan Review Meeting / Revised Design Directive",
+      notes:
+        "Following sustained civic engagement, RCD Principal Secretary Sunil Kumar instructed engineers on 8 Dec 2026 that not a single tree will be cut along the 8.209 km Dhurwa–Naya Sarai smart road corridor (~1,600 trees were marked in earlier provisions; up to ~7,000 trees estimated along wider stretch). Citizens await publication of the revised DPR and formal tender corrigendum.",
+    },
+    {
       id: "f1",
       title: "Corridor Origin Point",
       reportedValue: "Vivekananda School More, Dhurwa (Chainage 0+000)",
@@ -116,14 +127,14 @@ export default function DhurwaProjectPage() {
     },
     {
       id: "f8",
-      title: "Tree Felling Permissions",
-      reportedValue: "Formal Statutory Clearance Status Unconfirmed",
-      source: "Pending Right to Information response from DFO Ranchi",
-      date: "2026-03-01",
-      verificationStatus: "AWAITING_VERIFICATION",
+      title: "Tree Felling Permissions & Revised DPR",
+      reportedValue: "Zero Felling Directed Verbally (Revised Written DPR Awaited)",
+      source: "RCD State Review Directive (8 Dec 2026) & Pending SHAJ Corrigendum",
+      date: "2026-12-08",
+      verificationStatus: "MEDIA_REPORTED",
       documentRef: "RTI/Ranchi-DFO/2026-08",
       notes:
-        "No official gazetted tree-felling permit has yet been made publicly available in the open domain.",
+        "While RCD Principal Secretary ordered on 8 Dec 2026 that no tree will be cut and trees will be adjusted inside footpaths/dividers, citizens are awaiting formal upload of the revised DPR and SHAJ tender corrigendum.",
     },
   ];
 
@@ -211,6 +222,31 @@ export default function DhurwaProjectPage() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Official Policy Update Callout (8 Dec 2026) */}
+      <div className="bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-900 bg-emerald-200 px-3 py-0.5 rounded-full">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800" />
+            <span>Verified Policy Update • 8 Dec 2026</span>
+          </div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-emerald-950">
+            RCD Directs Zero Tree Felling on Dhurwa Smart Road Corridor
+          </h2>
+          <p className="text-xs sm:text-sm text-emerald-900/90 leading-relaxed max-w-3xl">
+            During a state-level review meeting at Project Bhawan, Road Construction Department Principal Secretary Sunil Kumar instructed engineers that <strong>not a single tree will be cut</strong> along the 8.209 km route, directing instead that roadside trees be incorporated into footpaths and dividers. Public monitoring continues until the formal revised DPR and tender corrigendum are disclosed.
+          </p>
+        </div>
+        <a
+          href="https://lagatar.in/ranchi-1600-trees-will-not-be-cut-down-for-smart-road-they-will-instead-be-incorporated-into-footpaths-and-dividers"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs font-bold shrink-0 shadow-sm self-start md:self-auto"
+        >
+          <span>Read Lagatar Report</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
       </div>
 
       {/* Corridor Summary Metrics */}
