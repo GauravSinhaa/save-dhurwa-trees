@@ -13,7 +13,6 @@ import {
   Menu,
   X,
   Languages,
-  ShieldAlert,
   Users,
   Send,
   HelpCircle,
@@ -162,15 +161,6 @@ export const Navbar: React.FC = () => {
               <span>{language === "en" ? "हिन्दी" : "English"}</span>
             </button>
 
-            {/* Admin Link */}
-            <Link
-              href="/admin"
-              className="hidden sm:flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-lg bg-gray-800/60 hover:bg-gray-800 text-gray-300 border border-gray-700 transition-colors"
-            >
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-              <span>{t.nav.admin}</span>
-            </Link>
-
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -211,15 +201,7 @@ export const Navbar: React.FC = () => {
             })}
           </div>
 
-          <div className="pt-3 border-t border-[#2d6a4f]/60 flex items-center justify-between">
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 text-xs font-medium text-amber-300 hover:underline"
-            >
-              <ShieldAlert className="w-4 h-4" />
-              <span>{t.nav.admin} Dashboard</span>
-            </Link>
+          <div className="pt-3 border-t border-[#2d6a4f]/60 flex items-center justify-end">
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
