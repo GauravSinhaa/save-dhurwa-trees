@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { AvianImpactSection } from "@/components/biodiversity/AvianImpactSection";
 import { GrassrootsSpotlight } from "@/components/community/GrassrootsSpotlight";
+import { RanchiLifestyleSection } from "@/components/lifestyle/RanchiLifestyleSection";
 import { QuickReportSection } from "@/components/home/QuickReportSection";
 import { civicDashboards } from "@/data/civic-dashboards";
 
@@ -480,6 +481,11 @@ export default function HomePage() {
       {/* Citizen Documentation & Civic Highlights */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <GrassrootsSpotlight />
+      </section>
+
+      {/* Dedicated Ranchi Lifestyle, Events & Waterfronts Hub */}
+      <section id="ranchi-lifestyle" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RanchiLifestyleSection compact={true} />
       </section>
 
       {/* Dhurwa 10-Lane Road Quick Citizen Tree Report Section */}

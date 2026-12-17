@@ -97,6 +97,19 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     sourceHi: "स्रोत: IMD राँची / टाइम्स ऑफ़ इंडिया",
     href: "/dashboard",
   },
+  {
+    id: "ranchi-lifestyle-events",
+    tagEn: "LIFESTYLE & EVENTS",
+    tagHi: "राँची लाइफस्टाइल",
+    tagStyle: "bg-lime-400 text-gray-950",
+    textEn:
+      "Winter Magic Fiesta (16–31 Dec across Central Ranchi), Jharcraft Expo at Morabadi (22 Dec–4 Jan), Jagannathpur Pond upgrade & Patratu 25-acre expansion.",
+    textHi:
+      "राँची लाइफस्टाइल: विंटर मैजिक फिएस्टा (16–31 दिस.), मोराबादी झारक्राफ्ट एक्सपो (22 दिस.–4 जन.), जगन्नाथपुर तालाब व पतरातू विस्तार योजना।",
+    sourceEn: "Source: Jharcraft / NYOOOZ / Dainik Jagran",
+    sourceHi: "स्रोत: झारक्राफ्ट / NYOOOZ / दैनिक जागरण",
+    href: "/lifestyle",
+  },
 ];
 
 export const RanchiNewsTicker: React.FC = () => {

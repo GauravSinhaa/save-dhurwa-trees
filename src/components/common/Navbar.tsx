@@ -18,6 +18,7 @@ import {
   HelpCircle,
   FileCheck,
   Droplets,
+  Sparkles,
 } from "lucide-react";
 import { RanchiNewsTicker } from "./RanchiNewsTicker";
 
@@ -31,6 +32,7 @@ export const Navbar: React.FC = () => {
     { href: "/dashboard", label: language === "hi" ? "🌳 वृक्ष डैशबोर्ड" : "🌳 Tree Dashboard", icon: BarChart3, highlight: true },
     { href: "/blood-bank", label: language === "hi" ? "🩸 ब्लड बैंक" : "🩸 Blood Banks", icon: Droplets, bloodHighlight: true },
     { href: "/victory", label: language === "hi" ? "✨ जीत व उपलब्धि" : "✨ Victory", icon: Trees, victoryHighlight: true },
+    { href: "/lifestyle", label: language === "hi" ? "🌿 लाइफस्टाइल" : "🌿 Lifestyle", icon: Sparkles },
     { href: "/project", label: t.nav.project, icon: AlertTriangle },
     { href: "/map", label: t.nav.map, icon: MapPin },
     { href: "/documents", label: t.nav.documents, icon: FileText },
