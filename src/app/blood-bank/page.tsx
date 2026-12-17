@@ -363,11 +363,18 @@ export default function RanchiBloodBankDashboardPage() {
 
             <div className="bg-white/10 border border-white/15 rounded-2xl p-4 space-y-1 backdrop-blur-sm">
               <span className="text-[11px] font-bold uppercase tracking-wider text-rose-200 block">
-                {isHi ? "NBTC सरकारी शुल्क सीमा" : "NBTC Govt Fee Cap"}
+                {isHi ? "NBTC शुल्क सीमा / यूनिट" : "NBTC Processing Cap / Unit"}
               </span>
-              <span className="text-3xl font-black text-white">₹1,100</span>
-              <span className="text-[11px] text-rose-200/80 block">
-                {isHi ? "निजी सीमा ₹1,550 (WB/PRBC)" : "Private max ₹1,550 (WB/PRBC)"}
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-3xl font-black text-white">₹1,100</span>
+                <span className="text-xs font-bold text-rose-200">
+                  {isHi ? "/ यूनिट (सरकारी)" : "/ unit (Govt)"}
+                </span>
+              </div>
+              <span className="text-[11px] text-rose-200/85 block leading-snug">
+                {isHi
+                  ? "WB/PRBC: निजी अधिकतम ₹1,550/यूनिट • FFP/प्लेटलेट्स ₹300–₹400/यूनिट"
+                  : "WB/PRBC: Private max ₹1,550/unit • FFP/Platelets ₹300–₹400/unit"}
               </span>
             </div>
           </div>
@@ -759,10 +766,18 @@ export default function RanchiBloodBankDashboardPage() {
               <table className="w-full text-left text-xs border-collapse min-w-[540px]">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200 text-gray-800">
-                    <th className="p-3.5 font-bold">Blood / Component</th>
-                    <th className="p-3.5 font-bold">Government Blood Centres (Max)</th>
-                    <th className="p-3.5 font-bold">Private / Charitable Centres (Max)</th>
-                    <th className="p-3.5 font-bold">Thalassemia / Hemophilia / Sickle Cell</th>
+                    <th className="p-3.5 font-bold">
+                      {isHi ? "रक्त / घटक (1 यूनिट)" : "Blood / Component (Per 1 Unit)"}
+                    </th>
+                    <th className="p-3.5 font-bold">
+                      {isHi ? "सरकारी ब्लड बैंक (अधिकतम / यूनिट)" : "Government Centres (Max / Unit)"}
+                    </th>
+                    <th className="p-3.5 font-bold">
+                      {isHi ? "निजी / ट्रस्ट ब्लड बैंक (अधिकतम / यूनिट)" : "Private / Charitable Centres (Max / Unit)"}
+                    </th>
+                    <th className="p-3.5 font-bold">
+                      {isHi ? "थैलेसीमिया / हीमोफीलिया / सिकल सेल" : "Thalassemia / Hemophilia / Sickle Cell"}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -770,10 +785,10 @@ export default function RanchiBloodBankDashboardPage() {
                     <tr key={row.component} className="hover:bg-gray-50/70">
                       <td className="p-3.5 font-bold text-gray-900">{row.component}</td>
                       <td className="p-3.5 font-mono font-bold text-emerald-700">
-                        ₹{row.govt_cap_inr.toLocaleString()}
+                        ₹{row.govt_cap_inr.toLocaleString()} {isHi ? "/ यूनिट" : "/ unit"}
                       </td>
                       <td className="p-3.5 font-mono font-bold text-gray-900">
-                        ₹{row.private_cap_inr.toLocaleString()}
+                        ₹{row.private_cap_inr.toLocaleString()} {isHi ? "/ यूनिट" : "/ unit"}
                       </td>
                       <td className="p-3.5 font-bold text-emerald-800">
                         {row.thalassemia_policy}
@@ -782,6 +797,17 @@ export default function RanchiBloodBankDashboardPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-xs text-gray-700 leading-relaxed">
+              <strong className="text-gray-900">
+                {isHi
+                  ? "नोट (प्रति यूनिट मानक एवं विशेष घटक):"
+                  : "Per-Unit Coverage & Specialized Components (NBTC 2022 Guidelines):"}
+              </strong>{" "}
+              {isHi
+                ? "उपरोक्त अधिकतम शुल्क प्रति 1 बैग/यूनिट के लिए हैं (जिसमें अनिवार्य जांच—HIV, हेपेटाइटिस B/C, सिफिलिस, मलेरिया—ग्रुपिंग व क्रॉस-मैचिंग शामिल हैं)। सिंगल डोनर प्लेटलेट (SDP / एफरेसिस) के लिए किट लागत सहित अधिकतम सीमा सामान्यतः ₹11,000 प्रति यूनिट तक होती है; NAT टेस्टिंग जैसे वैकल्पिक उन्नत परीक्षण अलग से लागू हो सकते हैं।"
+                : "All ceilings above apply per 1 bag/unit (inclusive of mandatory TTI screening for HIV, Hepatitis B/C, Syphilis, Malaria, blood grouping, and cross-matching). For Single Donor Platelet (SDP / Apheresis), the NBTC 2022 ceiling is up to ₹11,000 per unit (reflecting specialized single-use apheresis kits), and optional advanced tests like NAT screening may carry approved add-on charges."}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
