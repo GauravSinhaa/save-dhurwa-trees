@@ -20,6 +20,7 @@ import {
   FileCheck,
   Droplets,
 } from "lucide-react";
+import { RanchiNewsTicker } from "./RanchiNewsTicker";
 
 export const Navbar: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
@@ -181,6 +182,9 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Broadcast-style Ranchi City & Civic News Ticker */}
+      <RanchiNewsTicker />
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
