@@ -12,6 +12,8 @@ interface TickerItem {
   tagStyle: string;
   textEn: string;
   textHi: string;
+  sourceEn: string;
+  sourceHi: string;
   href: string;
   external?: boolean;
 }
@@ -26,6 +28,8 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
       "Dhurwa Smart Road revised to 8 lanes with zero tree felling directed by RCD; revised DPR commissioned to keep ~1,600 trees inside footpaths & dividers (formal written order awaited).",
     textHi:
       "धुर्वा स्मार्ट रोड को 8 लेन में संशोधित कर एक भी पेड़ न काटने का निर्देश; ~1,600 पेड़ों को फुटपाथ व डिवाइडर में बचाने हेतु संशोधित DPR तैयार हो रही है।",
+    sourceEn: "Source: IANS / Lagatar / Prabhat Khabar",
+    sourceHi: "स्रोत: IANS / लगातार / प्रभात खबर",
     href: "/victory",
   },
   {
@@ -34,9 +38,11 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     tagHi: "प्रदूषण अलर्ट",
     tagStyle: "bg-rose-500 text-white",
     textEn:
-      "Ranchi winter Air Quality (AQI) spiked near 'Severe' levels (~399) in mid-December due to thermal inversion & dust — limit prolonged outdoor exertion and monitor live CPCB telemetry.",
+      "Ranchi winter Air Quality (AQI) spiked near 'Severe' levels (~399) in mid-December due to thermal inversion & particulate dust — limit prolonged outdoor exertion.",
     textHi:
-      "सर्दियों के कोहरे और धूल से राँची का AQI मध्य दिसम्बर में 'गंभीर' श्रेणी (~399) के करीब पहुँचा — संवेदनशील नागरिक व बच्चे सुबह-शाम सावधानी बरतें।",
+      "सर्दियों के कोहरे और धूल से राँची का AQI मध्य दिसम्बर में 'गंभीर' श्रेणी (~399) के करीब पहुँचा — संवेदनशील नागरिक व बच्चे सावधानी बरतें।",
+    sourceEn: "Source: Times of India / IQAir",
+    sourceHi: "स्रोत: टाइम्स ऑफ़ इंडिया / IQAir",
     href: "/dashboard",
   },
   {
@@ -45,9 +51,11 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     tagHi: "विधानसभा",
     tagStyle: "bg-amber-400 text-gray-950",
     textEn:
-      "Jharkhand Legislative Assembly Winter Session underway in Dhurwa (17–23 Dec 2026) covering key state bills, public infrastructure & youth recruitment debates.",
+      "Jharkhand Legislative Assembly Winter Session underway in Dhurwa (17–23 Dec 2026) covering key state bills, public infrastructure & recruitment debates.",
     textHi:
       "धुर्वा में झारखंड विधानसभा का शीतकालीन सत्र (17–23 दिसम्बर 2026) जारी — राज्य के प्रमुख विधेयकों, विकास कार्यों व जनहित मुद्दों पर चर्चा।",
+    sourceEn: "Source: Dainik Jagran",
+    sourceHi: "स्रोत: दैनिक जागरण",
     href: "/news",
   },
   {
@@ -56,9 +64,11 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     tagHi: "यातायात सूचना",
     tagStyle: "bg-orange-400 text-gray-950",
     textEn:
-      "Prohibitory orders & heavy barricading around Morabadi Ground following 17 Dec JPSC-JSSC student protest calls; commuters advised to plan alternate routes around central junctions.",
+      "Prohibitory orders & heavy barricading around Morabadi Ground following 17 Dec JPSC–JSSC student protest calls; commuters advised to use alternate central routes.",
     textHi:
       "17 दिसम्बर को JPSC-JSSC छात्र आंदोलन के चलते मोराबादी मैदान क्षेत्र में निषेधाज्ञा व बैरिकेडिंग; यात्रियों को वैकल्पिक मार्ग चुनने की सलाह।",
+    sourceEn: "Source: The Hindu / New Indian Express",
+    sourceHi: "स्रोत: द हिंदू / न्यू इंडियन एक्सप्रेस",
     href: "/news",
   },
   {
@@ -67,9 +77,11 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     tagHi: "सड़क व फ्लाईओवर",
     tagStyle: "bg-sky-400 text-slate-950",
     textEn:
-      "RCD fast-tracks 1.25 km Siramtoli–Mecon–Kantatoli connecting flyover to finish by Feb 2027, sets 1-month target for Newari–Namkum ROB (15.2 km) & orders Main/Harmu/Bariatu Rd resurfacing.",
+      "RCD fast-tracks 1.25 km Siramtoli–Mecon–Kantatoli connecting flyover to finish by Feb 2027, sets 1-month Newari–Namkum ROB (15.2 km) target & Main/Harmu/Bariatu Rd resurfacing.",
     textHi:
       "सिरमटोली–मेकन–कांटाटोली कनेक्टिंग फ्लाईओवर फरवरी तक पूरा करने व मेन रोड, हरमू व बरियातू रोड के नवीनीकरण का पथ निर्माण विभाग ने निर्देश दिया।",
+    sourceEn: "Source: Lagatar / Dainik Jagran",
+    sourceHi: "स्रोत: लगातार / दैनिक जागरण",
     href: "/project",
   },
   {
@@ -78,9 +90,11 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
     tagHi: "मौसम",
     tagStyle: "bg-teal-300 text-teal-950",
     textEn:
-      "IMD Ranchi: Night temperatures dipped to ~8°C–11°C (~5°C in Kanke) with morning mist; overall 2026–27 winter expected slightly milder due to El Niño.",
+      "Night temperatures dipped to ~8°C–11°C (~5°C in Kanke) with morning mist; overall 2026–27 winter forecast slightly milder due to El Niño.",
     textHi:
       "राँची मौसम: रात का तापमान ~8°C–11°C (कांके में ~5°C के करीब) व सुबह हल्का कोहरा; अल नीनो प्रभाव से इस वर्ष सर्दी अपेक्षाकृत हल्की रहने का अनुमान।",
+    sourceEn: "Source: IMD Ranchi / Times of India",
+    sourceHi: "स्रोत: IMD राँची / टाइम्स ऑफ़ इंडिया",
     href: "/dashboard",
   },
 ];
@@ -100,7 +114,10 @@ export const RanchiNewsTicker: React.FC = () => {
             {isHi ? item.tagHi : item.tagEn}
           </span>
           <span className="font-medium">{isHi ? item.textHi : item.textEn}</span>
-          <span className="text-emerald-500/70 px-3 font-bold" aria-hidden="true">
+          <span className="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold text-emerald-300 shrink-0">
+            {isHi ? item.sourceHi : item.sourceEn}
+          </span>
+          <span className="text-emerald-500/70 px-4 font-bold" aria-hidden="true">
             •
           </span>
         </span>
