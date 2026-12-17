@@ -18,6 +18,7 @@ import {
   Send,
   HelpCircle,
   FileCheck,
+  Droplets,
 } from "lucide-react";
 
 export const Navbar: React.FC = () => {
@@ -26,17 +27,15 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
 
   const navLinks = [
-    { href: "/victory", label: language === "hi" ? "✨ जीत व उपलब्धि" : "✨ Victory Milestone", icon: Trees, victoryHighlight: true },
-    { href: "/dashboard", label: language === "hi" ? "🌳 राँची ट्री डैशबोर्ड" : "🌳 Ranchi Tree Dashboard", icon: BarChart3, highlight: true },
     { href: "/", label: t.nav.home, icon: Trees },
+    { href: "/dashboard", label: language === "hi" ? "🌳 वृक्ष डैशबोर्ड" : "🌳 Tree Dashboard", icon: BarChart3, highlight: true },
+    { href: "/blood-bank", label: language === "hi" ? "🩸 ब्लड बैंक" : "🩸 Blood Banks", icon: Droplets, bloodHighlight: true },
+    { href: "/victory", label: language === "hi" ? "✨ जीत व उपलब्धि" : "✨ Victory", icon: Trees, victoryHighlight: true },
     { href: "/project", label: t.nav.project, icon: AlertTriangle },
     { href: "/map", label: t.nav.map, icon: MapPin },
-    { href: "/impact", label: t.nav.impact, icon: BarChart3 },
-    { href: "/report", label: t.nav.report, icon: Send },
-    { href: "/petition", label: t.nav.petition, icon: FileCheck },
     { href: "/documents", label: t.nav.documents, icon: FileText },
     { href: "/news", label: t.nav.news, icon: FileText },
-    { href: "/get-involved", label: t.nav.getInvolved, icon: Users },
+    { href: "/report", label: t.nav.report, icon: Send },
   ];
 
   const toggleLanguage = () => {
@@ -50,17 +49,17 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-1.5">
           <span className="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>
-            <strong>{language === "hi" ? "नागरिक स्पष्टीकरण:" : "Civic Notice:"}</strong>{" "}
+            <strong>{language === "hi" ? "नागरिक–शासन मंच:" : "Civic–Governance Hub:"}</strong>{" "}
             {language === "hi"
-              ? "यह कोई विरोध प्रदर्शन (प्रोटेस्ट) या आंदोलन नहीं है — यह वैज्ञानिक अनुसंधान, पेड़ दस्तावेज़ीकरण और सकारात्मक संवाद हेतु नागरिक पहल है।"
-              : "This is NOT an agitation or protest — it is an open scientific research, tree documentation, and constructive civic dialogue platform."}
+              ? "राँची के विभिन्न जनहित मुद्दों (पर्यावरण, स्वास्थ्य/ब्लड बैंक, जल एवं शहरी सेवाएँ) पर आधारित तथ्यपरक एवं रचनात्मक डेटा डैशबोर्ड।"
+              : "Evidence-based multi-department dashboards connecting Ranchi citizens and authorities on environment, healthcare, and public utilities."}
           </span>
         </div>
         <span className="hidden md:inline text-emerald-600">•</span>
         <span className="text-emerald-200 font-medium">
           {language === "hi"
-            ? "✅ अपडेट (8 दिसम्बर 2026): पथ निर्माण विभाग ने धुर्वा स्मार्ट रोड में एक भी पेड़ न काटने व फुटपाथ-डिवाइडर में बचाने का निर्देश दिया है (संशोधित DPR प्रतीक्षित)।"
-            : "✅ Update (8 Dec 2026): Jharkhand RCD directed that NOT a single tree will be cut in the Dhurwa smart road corridor (trees to be kept in footpaths & dividers; revised DPR awaited)."}
+            ? "🆕 नया: 🩸 राँची ब्लड बैंक डैशबोर्ड (/blood-bank) और ✅ 8 दिसम्बर धुर्वा वृक्ष संरक्षण अपडेट लाइव।"
+            : "🆕 Live: 🩸 Ranchi Blood Bank Dashboard (/blood-bank) & ✅ 8 Dec Dhurwa Zero-Felling Directive."}
         </span>
       </div>
 
@@ -110,7 +109,7 @@ export const Navbar: React.FC = () => {
                 {t.siteTitle}
               </span>
               <span className="text-[10px] tracking-wider text-[#95d5b2] uppercase font-medium">
-                Ranchi • Jharkhand
+                {language === "hi" ? "नागरिक एवं शासन डेटा हब" : "Citizen–Governance Data Hub"}
               </span>
             </div>
           </Link>
@@ -121,12 +120,17 @@ export const Navbar: React.FC = () => {
               const active = pathname === link.href;
               const isHighlight = (link as any).highlight;
               const isVictory = (link as any).victoryHighlight;
+              const isBlood = (link as any).bloodHighlight;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-                    isVictory
+                    isBlood
+                      ? active
+                        ? "bg-rose-600 text-white font-bold shadow-md ring-2 ring-rose-300"
+                        : "bg-rose-900/80 hover:bg-rose-800 text-rose-100 border border-rose-400/50 shadow-sm"
+                      : isVictory
                       ? active
                         ? "bg-amber-400 text-gray-950 font-bold shadow-md ring-2 ring-amber-200"
                         : "bg-amber-400/90 hover:bg-amber-300 text-gray-950 font-bold shadow-sm"

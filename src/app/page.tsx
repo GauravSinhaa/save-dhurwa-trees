@@ -27,6 +27,7 @@ import {
 import { AvianImpactSection } from "@/components/biodiversity/AvianImpactSection";
 import { GrassrootsSpotlight } from "@/components/community/GrassrootsSpotlight";
 import { QuickReportSection } from "@/components/home/QuickReportSection";
+import { civicDashboards } from "@/data/civic-dashboards";
 
 export default function HomePage() {
   const { language, t } = useLanguage();
@@ -66,22 +67,34 @@ export default function HomePage() {
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm transition-all shadow-xl hover:shadow-emerald-950/50 hover:-translate-y-0.5 border border-emerald-500"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm transition-all shadow-xl hover:shadow-emerald-950/50 hover:-translate-y-0.5 border border-emerald-500"
             >
-              <BarChart3 className="w-4 h-4 text-emerald-200" />
+              <Trees className="w-4 h-4 text-emerald-200" />
               <span>
                 {language === "hi"
-                  ? "🌳 राँची ट्री डैशबोर्ड (डेटा व साक्ष्य)"
-                  : "🌳 Ranchi Tree Dashboard (Civic Data)"}
+                  ? "🌳 राँची ट्री डैशबोर्ड"
+                  : "🌳 Ranchi Tree Dashboard"}
+              </span>
+            </Link>
+
+            <Link
+              href="/blood-bank"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-sm transition-all shadow-xl hover:shadow-rose-950/50 hover:-translate-y-0.5 border border-rose-400"
+            >
+              <HeartPulse className="w-4 h-4 text-rose-200" />
+              <span>
+                {language === "hi"
+                  ? "🩸 राँची ब्लड बैंक डैशबोर्ड"
+                  : "🩸 Ranchi Blood Bank Dashboard"}
               </span>
             </Link>
 
             <Link
               href="/map"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold text-sm transition-all shadow-lg hover:shadow-emerald-900/50 hover:-translate-y-0.5 border border-[#52b788]/40"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold text-sm transition-all shadow-lg hover:shadow-emerald-900/50 hover:-translate-y-0.5 border border-[#52b788]/40"
             >
               <MapPin className="w-4 h-4 text-emerald-300" />
               <span>{t.hero.ctaMap}</span>
@@ -89,7 +102,7 @@ export default function HomePage() {
 
             <Link
               href="/petition"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold text-sm transition-all shadow-lg hover:shadow-amber-900/40 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold text-sm transition-all shadow-lg hover:shadow-amber-900/40 hover:-translate-y-0.5"
             >
               <FileCheck className="w-4 h-4 text-gray-900" />
               <span>{t.hero.ctaPetition}</span>
@@ -196,6 +209,172 @@ export default function HomePage() {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Departmental Civic Dashboards Hub */}
+      <section id="dashboards" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">
+              <BarChart3 className="w-3.5 h-3.5" />
+              {language === "hi"
+                ? "एकीकृत नागरिक–प्रशासन डेटा हब"
+                : "Unified Citizen–Governance Data Hub"}
+            </span>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+              {language === "hi"
+                ? "विभागीय नागरिक डैशबोर्ड (राँची)"
+                : "Departmental Civic Dashboards"}
+            </h2>
+            <p className="mt-1.5 text-sm text-gray-600 max-w-2xl">
+              {language === "hi"
+                ? "राँची के नागरिकों और सरकारी विभागों के लिए प्रत्येक विषय का अलग, सत्यापित और समाधान-उन्मुख डेटा डैशबोर्ड।"
+                : "Dedicated, issue-specific public data portals connecting Ranchi citizens and government departments on one shared platform."}
+            </p>
+          </div>
+          <Link
+            href="/victory"
+            className="inline-flex items-center gap-1.5 self-start md:self-auto px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <span>{language === "hi" ? "8 दिसम्बर ट्री जीत पढ़ें" : "8 Dec Tree Protection Victory"}</span>
+          </Link>
+        </div>
+
+        {/* Live Department Dashboards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {civicDashboards
+            .filter((d) => d.status === "LIVE")
+            .map((dash) => {
+              const theme =
+                dash.categoryColor === "rose"
+                  ? {
+                      card: "border-rose-200 hover:border-rose-300 bg-gradient-to-br from-white via-rose-50/30 to-white",
+                      badge: "bg-rose-100 text-rose-800 border-rose-200",
+                      iconBox: "bg-rose-600 text-white",
+                      primaryBtn: "bg-rose-700 hover:bg-rose-800 text-white",
+                      secondaryBtn: "bg-rose-50 hover:bg-rose-100 text-rose-900 border-rose-200",
+                      bullet: "text-rose-600",
+                      Icon: HeartPulse,
+                    }
+                  : {
+                      card: "border-emerald-200 hover:border-emerald-300 bg-gradient-to-br from-white via-emerald-50/30 to-white",
+                      badge: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                      iconBox: "bg-emerald-700 text-white",
+                      primaryBtn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+                      secondaryBtn: "bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200",
+                      bullet: "text-emerald-600",
+                      Icon: Trees,
+                    };
+              const Icon = theme.Icon;
+              const highlights = language === "hi" ? dash.highlightsHi : dash.highlightsEn;
+
+              return (
+                <div
+                  key={dash.id}
+                  className={`rounded-2xl border p-6 shadow-sm transition-all flex flex-col justify-between ${theme.card}`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${theme.iconBox}`}>
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${theme.badge}`}>
+                          {language === "hi" ? dash.departmentHi : dash.departmentEn}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-600 text-white">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                        LIVE
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                      {language === "hi" ? dash.titleHi : dash.titleEn}
+                    </h3>
+                    <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                      {language === "hi" ? dash.summaryHi : dash.summaryEn}
+                    </p>
+
+                    <div className="mt-4 pt-3 border-t border-gray-100">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                        {language === "hi" ? "मुख्य डेटा व बिंदु" : "Key Civic Metrics"}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-xs font-medium text-gray-700">
+                            <ShieldCheck className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${theme.bullet}`} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <p className="mt-4 text-[11px] text-gray-500 font-medium">
+                      <span className="font-bold text-gray-700">
+                        {language === "hi" ? "संबद्ध विभाग: " : "Authorities & Sources: "}
+                      </span>
+                      {dash.authoritiesEn}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center gap-2.5">
+                    <Link
+                      href={dash.href}
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-colors shadow-sm ${theme.primaryBtn}`}
+                    >
+                      <span>{language === "hi" ? "डैशबोर्ड खोलें" : "Open Dashboard"}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    {dash.secondaryHref && (
+                      <Link
+                        href={dash.secondaryHref}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-colors ${theme.secondaryBtn}`}
+                      >
+                        <span>{language === "hi" ? dash.secondaryLabelHi : dash.secondaryLabelEn}</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+        </div>
+
+        {/* Upcoming Extensible Department Modules */}
+        <div id="upcoming-dashboards" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {civicDashboards
+            .filter((d) => d.status === "UPCOMING")
+            .map((dash) => {
+              const Icon = dash.categoryColor === "sky" ? Droplets : Compass;
+              return (
+                <div
+                  key={dash.id}
+                  className="rounded-xl border border-dashed border-gray-300 bg-gray-50/70 p-4 flex items-start gap-3.5"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center shrink-0 text-gray-600">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">
+                        {language === "hi" ? dash.departmentHi : dash.departmentEn}
+                      </span>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">
+                        {language === "hi" ? "आगामी मॉड्यूल" : "ROADMAP"}
+                      </span>
+                    </div>
+                    <h4 className="mt-1 text-sm font-bold text-gray-900">
+                      {language === "hi" ? dash.titleHi : dash.titleEn}
+                    </h4>
+                    <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+                      {language === "hi" ? dash.summaryHi : dash.summaryEn}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
         </div>
       </section>
 

@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
                 <Trees className="w-5 h-5" />
               </div>
               <span className="font-bold text-white text-base tracking-tight">
-                SAVE DHURWA TREES
+                RANCHI CIVIC PORTAL
               </span>
             </div>
             <p className="text-xs text-gray-400 leading-relaxed">
@@ -28,29 +28,34 @@ export const Footer: React.FC = () => {
               {t.supportingMessage}
             </p>
             <p className="text-xs text-amber-300/90 font-mono bg-[#1b4332]/60 p-2 rounded border border-[#2d6a4f]/50">
-              Focus: Dhurwa, Jagannathpur, Naya Sarai & Ring Road, Ranchi, Jharkhand.
+              Scope: Multi-Department Civic Dashboards for Ranchi, Jharkhand.
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Department Dashboards */}
           <div>
             <h4 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">
-              Explore Platform
+              Department Dashboards
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
+                <Link href="/dashboard" className="text-emerald-300 hover:text-emerald-200 font-semibold transition-colors">
+                  🌳 Environment: Ranchi Tree Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link href="/blood-bank" className="text-rose-300 hover:text-rose-200 font-semibold transition-colors">
+                  🩸 Healthcare: Ranchi Blood Bank Dashboard
+                </Link>
+              </li>
+              <li>
                 <Link href="/map" className="hover:text-emerald-400 transition-colors">
-                  Interactive Tree Map & Census
+                  Interactive Tree GIS Map
                 </Link>
               </li>
               <li>
                 <Link href="/project" className="hover:text-emerald-400 transition-colors">
-                  The Dhurwa Project Corridor
-                </Link>
-              </li>
-              <li>
-                <Link href="/impact" className="hover:text-emerald-400 transition-colors">
-                  Environmental Impact & Carbon Analysis
+                  Dhurwa Road Corridor Registry
                 </Link>
               </li>
               <li>
@@ -154,7 +159,7 @@ export const Footer: React.FC = () => {
         {/* Bottom bar */}
         <div className="pt-6 border-t border-[#1b4332] flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
           <div>
-            © 2026 Save Dhurwa Trees. {t.footer.rights}
+            © 2026 Ranchi Civic Portal. {t.footer.rights}
           </div>
           <div className="flex items-center space-x-6">
             <Link href="/about" className="hover:text-white transition-colors">

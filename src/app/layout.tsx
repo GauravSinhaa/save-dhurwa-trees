@@ -14,22 +14,22 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://save-dhurwa-trees.vercel.app"),
-  title: "Save Dhurwa Trees | A Digital Platform to Protect Ranchi's Urban Green Cover",
+  title: "Ranchi Civic Portal | Citizen–Governance Data & Action Hub",
   description:
-    "Fact-based civic platform documenting mature trees along the proposed Dhurwa to Naya Sarai road corridor in Ranchi, Jharkhand. Interactive tree map, environmental impact analysis, citizen reporting, and alternative road design advocacy.",
+    "Universal open civic data portal for Ranchi citizens and government departments — hosting dedicated dashboards for Urban Tree Canopy & Environment, Ranchi Blood Banks & Healthcare Access, GIS mapping, and verified statutory records.",
   keywords: [
+    "Ranchi Civic Portal",
+    "Ranchi blood banks dashboard",
+    "Ranchi tree canopy dashboard",
     "Save Dhurwa Trees",
-    "Ranchi tree conservation",
-    "Dhurwa 10-lane road project",
-    "Trees affected by road development in Ranchi",
-    "Ranchi urban greenery",
-    "Jharkhand tree conservation",
-    "Tree-felling permissions in Ranchi",
+    "Jharkhand civic data hub",
+    "eRaktKosh Ranchi blood availability",
+    "Ranchi AQI and urban greenery",
   ],
   openGraph: {
-    title: "Save Dhurwa Trees — Development Without Destruction",
+    title: "Ranchi Civic Portal — Citizen–Governance Data & Action Hub",
     description:
-      "Documenting and mapping trees potentially affected by the Dhurwa road corridor in Ranchi, Jharkhand. Scientific research, open GIS census, and constructive citizen dialogue.",
+      "Multi-department public dashboards for Ranchi citizens & officials: Ranchi Tree Canopy Dashboard, Ranchi Blood Bank Dashboard, GIS records, and statutory transparency.",
     images: ["/images/social_banner.jpg"],
     type: "website",
   },
