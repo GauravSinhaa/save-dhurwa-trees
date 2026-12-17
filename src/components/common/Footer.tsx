@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { SocialShareBar } from "@/components/common/SocialShareBar";
 import { Trees, Shield, ExternalLink, Heart, Info, ArrowUpRight, Phone, MessageCircle } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -154,6 +155,24 @@ export const Footer: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Portal Social Media Share Strip */}
+        <div className="mb-8 p-4 rounded-xl bg-[#16382a]/80 border border-[#2d6a4f]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="text-xs text-emerald-100">
+            <strong className="text-white block sm:inline sm:mr-1.5">Share Ranchi Civic &amp; Lifestyle Portal:</strong>
+            <span className="text-emerald-200/80">
+              Help fellow Ranchi citizens discover verified dashboards, blood bank tracking &amp; city updates.
+            </span>
+          </div>
+          <SocialShareBar
+            variant="dark"
+            compact
+            title="Ranchi Civic Portal | Citizen–Governance Data & Lifestyle Hub"
+            text="Explore Ranchi's open citizen data portal — Tree Canopy Dashboard, Blood Bank Availability & Ranchi Lifestyle (Nine Ponds & City Events):"
+            labelEn="Share Portal:"
+            labelHi="पोर्टल शेयर करें:"
+          />
         </div>
 
         {/* Bottom bar */}

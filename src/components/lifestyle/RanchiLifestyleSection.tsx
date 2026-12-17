@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { SocialShareBar } from "@/components/common/SocialShareBar";
 import {
   Sparkles,
   Calendar,
@@ -488,6 +489,23 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
                     <span>{isHi ? "Google Maps लोकेशन" : "Google Maps Pin"}</span>
                   </a>
                 </div>
+
+                {/* Share Nine Ponds on Social Media */}
+                <div className="pt-3 border-t border-white/15">
+                  <SocialShareBar
+                    variant="dark"
+                    compact
+                    url="https://save-dhurwa-trees.vercel.app/lifestyle"
+                    title="Nine Ponds — A Little Wild, A Lot of Life. (Chuttu, Ranchi)"
+                    text={
+                      isHi
+                        ? "राँची (चुटू) में शीघ्र प्रारंभ: 'नाइन पॉन्ड्स' — 4.5 एकड़, 9 शांत तालाब, प्रातः योग, देसी कैफे व लाइव BBQ (सह-संस्थापक: गौरव सिन्हा व पंकज पवन कच्छप)।"
+                        : "Opening soon in Chuttu, Ranchi: Nine Ponds — 4.5 acres, 9 serene ponds, sunrise yoga, ghar-jaisa café, live charcoal BBQ & acoustic evenings (Co-founders: Gaurav Sinha & Pankaj Pawan Kachhap)."
+                    }
+                    labelEn="Share Nine Ponds:"
+                    labelHi="शेयर करें:"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -538,6 +556,32 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Share Ranchi Lifestyle Section */}
+        <div className="rounded-xl bg-emerald-50/80 border border-emerald-200 p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="text-xs text-emerald-950">
+            <strong className="font-bold block sm:inline sm:mr-1.5">
+              {isHi ? "राँची लाइफस्टाइल साझा करें:" : "Spread the word about Ranchi's good news:"}
+            </strong>
+            <span className="text-emerald-800">
+              {isHi
+                ? "नाइन पॉन्ड्स (चुटू), विंटर मैजिक फिएस्टा व शहर के प्रमुख आयोजनों की जानकारी मित्रों व सोशल मीडिया पर भेजें।"
+                : "Share Nine Ponds (Chuttu), Winter Magic Fiesta, Jharcraft Expo & waterfront updates across WhatsApp and social media."}
+            </span>
+          </div>
+          <SocialShareBar
+            variant="light"
+            url="https://save-dhurwa-trees.vercel.app/lifestyle"
+            title="Ranchi Lifestyle — Nine Ponds (Chuttu), Events & Green Spaces"
+            text={
+              isHi
+                ? "राँची लाइफस्टाइल देखें: चुटू में 'नाइन पॉन्ड्स' शीघ्र प्रारंभ, विंटर मैजिक फिएस्टा, झारक्राफ्ट एक्सपो व राँची के हरित स्थल!"
+                : "Check out Ranchi Lifestyle — Nine Ponds opening soon in Chuttu, Winter Magic Fiesta, Jharcraft Expo & rejuvenated waterfronts!"
+            }
+            labelEn="Share via:"
+            labelHi="शेयर करें:"
+          />
         </div>
       </div>
     </div>
