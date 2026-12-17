@@ -105,23 +105,51 @@ function getFreshnessTier(ageHours: number | null): "LIVE" | "AGING" | "STALE" |
 function matchDirectoryCentre(eraktName: string) {
   const norm = eraktName.toLowerCase();
   const keywordMap: Array<{ id: string; pattern: RegExp }> = [
-    { id: "rims-ranchi", pattern: /\brims\b|rajendra institute/i },
-    { id: "sadar-hospital-ranchi", pattern: /\bsadar\b/i },
-    { id: "ircs-ranchi", pattern: /red cross|ircs/i },
-    { id: "seva-sadan-ranchi", pattern: /seva sadan/i },
-    { id: "devkamal-ranchi", pattern: /devkamal/i },
-    { id: "orchid-medical-ranchi", pattern: /orchid/i },
-    { id: "guru-nanak-ranchi", pattern: /guru nanak/i },
-    { id: "paras-hec-dhurwa", pattern: /paras/i },
-    { id: "ccl-gandhinagar-ranchi", pattern: /\bccl\b|gandhinagar/i },
-    { id: "medica-ranchi", pattern: /medica|manipal/i },
-    { id: "mh-namkum-ranchi", pattern: /military/i },
+    { id: "rims", pattern: /\brims\b|rajendra institute/i },
+    { id: "sadar", pattern: /\bsadar\b/i },
+    { id: "ircs", pattern: /red cross|ircs/i },
+    { id: "sevasadan", pattern: /seva sadan/i },
+    { id: "devkamal", pattern: /devkamal/i },
+    { id: "orchid", pattern: /orchid/i },
+    { id: "gurunanak", pattern: /guru nanak/i },
+    { id: "paras", pattern: /paras/i },
+    { id: "ccl", pattern: /\bccl\b|gandhinagar/i },
+    { id: "medica", pattern: /medica|manipal/i },
+    { id: "military", pattern: /military/i },
   ];
 
   const found = keywordMap.find((k) => k.pattern.test(norm));
   if (!found) return null;
   return bloodBankData.centres.find((c) => c.id === found.id) ?? null;
 }
+
+const EXTRA_VERIFIED_PHONES: Array<{ pattern: RegExp; phones: string[]; address?: string }> = [
+  {
+    pattern: /lake view/i,
+    phones: ["9523331720", "9386374854"],
+  },
+  {
+    pattern: /tulip/i,
+    phones: ["9304199005"],
+  },
+  {
+    pattern: /samford/i,
+    phones: ["7360080040", "8877188771"],
+  },
+  {
+    pattern: /medi hope|medihope/i,
+    phones: ["9507198140", "7411797149"],
+  },
+  {
+    pattern: /advance blood|shonit/i,
+    phones: ["9234303420"],
+    address: "Irba, Ormanjhi–Kanke Corridor, Ranchi, Jharkhand",
+  },
+  {
+    pattern: /manipal|medica/i,
+    phones: ["7033097311", "0651-6606000"],
+  },
+];
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -184,8 +212,13 @@ export async function GET(req: NextRequest) {
       const email = emailMatch && emailMatch[1] !== "-" ? emailMatch[1].trim() : null;
 
       const dirMatch = matchDirectoryCentre(name);
+      const extraMatch = EXTRA_VERIFIED_PHONES.find((e) => e.pattern.test(name));
       const phones = Array.from(
-        new Set([...extractedPhones, ...(dirMatch ? dirMatch.phones : [])])
+        new Set([
+          ...extractedPhones,
+          ...(dirMatch ? dirMatch.phones : []),
+          ...(extraMatch ? extraMatch.phones : []),
+        ])
       );
 
       let category = String(v[2] || "").trim();
@@ -214,7 +247,12 @@ export async function GET(req: NextRequest) {
       centres.push({
         srNo,
         name,
-        address: dirMatch && address.length < 25 ? dirMatch.address : address,
+        address:
+          dirMatch && address.length < 25
+            ? dirMatch.address
+            : extraMatch?.address && (address === "-" || address.length < 6)
+            ? extraMatch.address
+            : address,
         category,
         phones,
         email,

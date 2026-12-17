@@ -170,10 +170,10 @@ https://save-dhurwa-trees.vercel.app`;
                       <MessageCircle className="w-4 h-4 text-emerald-600" />
                     </div>
                     <div className="font-mono text-sm font-bold text-gray-900">
-                      +91 98840 29319
+                      +91 97383 91009
                     </div>
                     <a
-                      href="https://wa.me/919884029319?text=Hello%21%20I%20just%20registered%20as%20a%20volunteer%20on%20the%20Save%20Dhurwa%20Trees%20portal%20and%20would%20love%20to%20connect."
+                      href="https://wa.me/919738391009?text=Hello%21%20I%20just%20registered%20as%20a%20volunteer%20on%20the%20Ranchi%20Civic%20Portal%20and%20would%20like%20to%20connect."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
@@ -183,27 +183,27 @@ https://save-dhurwa-trees.vercel.app`;
                     </a>
                   </div>
 
-                  {/* Primary Admin Phone Card */}
+                  {/* Direct Phone Card */}
                   <div className="p-3.5 bg-white rounded-xl border border-gray-200 shadow-xs space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-gray-800 bg-gray-100 px-2 py-0.5 rounded-full">
-                        Primary Admin
+                        Portal Contact
                       </span>
                       <Phone className="w-4 h-4 text-gray-600" />
                     </div>
                     <div className="font-mono text-sm font-bold text-gray-900">
-                      +91 76675 97383
+                      +91 97383 91009
                     </div>
                     <div className="flex gap-1.5">
                       <a
-                        href="tel:+917667597383"
+                        href="tel:+919738391009"
                         className="flex-1 py-2 px-2 rounded-lg bg-gray-900 hover:bg-black text-white text-xs font-bold transition-colors flex items-center justify-center gap-1 text-center"
                       >
                         <Phone className="w-3 h-3" />
                         <span>Call</span>
                       </a>
                       <a
-                        href="https://wa.me/917667597383?text=Hello%21%20I%20just%20registered%20as%20a%20volunteer%20on%20Save%20Dhurwa%20Trees%20portal."
+                        href="https://wa.me/919738391009?text=Hello%21%20I%20just%20registered%20as%20a%20volunteer%20on%20the%20Ranchi%20Civic%20Portal."
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2 px-3 rounded-lg border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold transition-colors flex items-center justify-center gap-1"
@@ -360,21 +360,21 @@ https://save-dhurwa-trees.vercel.app`;
                 </span>
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://wa.me/919884029319?text=Hello%21%20I%20would%20like%20to%20connect%20with%20Save%20Dhurwa%20Trees%20volunteer%20team."
+                    href="https://wa.me/919738391009?text=Hello%21%20I%20would%20like%20to%20connect%20regarding%20Ranchi%20Civic%20Portal."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-emerald-800 hover:text-emerald-950"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>WhatsApp: 98840 29319</span>
+                    <span>WhatsApp: +91 97383 91009</span>
                   </a>
                   <span className="text-gray-300 hidden sm:inline">•</span>
                   <a
-                    href="tel:+917667597383"
+                    href="tel:+919738391009"
                     className="inline-flex items-center gap-1 font-semibold text-gray-800 hover:text-black"
                   >
                     <Phone className="w-3.5 h-3.5 text-gray-600" />
-                    <span>Admin: 76675 97383</span>
+                    <span>Call: +91 97383 91009</span>
                   </a>
                 </div>
               </div>

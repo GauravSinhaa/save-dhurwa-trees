@@ -91,31 +91,18 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Grassroots Catalysts & Citizen Acknowledgments */}
+      {/* Independent Civic Research & Open Data Scope */}
       <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-4 shadow-sm text-xs text-gray-700">
         <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
-          <Heart className="w-5 h-5 text-pink-600" />
-          <span>Grassroots Catalysts: @hamari.ranchi</span>
+          <Heart className="w-5 h-5 text-emerald-700" />
+          <span>Independent Citizen Research &amp; Open Data Initiative</span>
         </div>
         <p className="leading-relaxed">
-          Special civic recognition is extended to the youth and environmental initiative{" "}
-          <strong>@hamari.ranchi</strong> on Instagram. Their
-          early mobilization, on-ground peaceful gatherings at Vivekanand Chowk / Shaheed
-          Maidan, protective sacred thread-tying drives, and continuous community videos
-          brought vital public attention to the Dhurwa road corridor&apos;s mature tree loss.
-          This platform exists as an open, evidence-based technical tool to support and
-          amplify lawful citizen advocacy.
+          Ranchi Civic Portal is an independent, self-built civic technology and data
+          platform designed to bring verified public information—across urban tree canopy
+          audits, environmental telemetry, and live blood bank stock—together for Ranchi
+          citizens and government authorities in one transparent hub.
         </p>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <a
-            href="https://www.instagram.com/hamari.ranchi?cplk=MWJqbGRsazc1a2RzbQ=="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-50 text-pink-800 border border-pink-200 font-semibold"
-          >
-            <span>Follow @hamari.ranchi on Instagram</span>
-          </a>
-        </div>
       </div>
 
       {/* Explicit Legal Clarification: Not an Agitation or Protest */}
@@ -139,11 +126,7 @@ export default function AboutPage() {
           <span>Statutory Disclaimer & Independence</span>
         </h3>
         <p className="leading-relaxed">
-          Save Dhurwa Trees is an independent civic and environmental initiative created
-          by Ranchi citizens, researchers, and arborists. It is <strong>NOT an official
-          government portal</strong> and does not claim affiliation with the State Highways
-          Authority of Jharkhand (SHAJ), the Department of Forest, Environment & Climate
-          Change, or any municipal body.
+          Ranchi Civic Portal is an independent civic data and research initiative built to serve Ranchi citizens and public institutions. It is <strong>NOT an official government portal</strong> and operates independently of the State Highways Authority of Jharkhand (SHAJ), the Department of Forest, Environment &amp; Climate Change, JSACS, or any municipal body.
         </p>
         <p className="leading-relaxed text-amber-900/90">
           The reported figure of approximately 7,000 potentially affected trees is treated
@@ -165,24 +148,21 @@ export default function AboutPage() {
           chainage, or document classification, please notify our audit team:
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 font-mono text-gray-900 font-semibold inline-block">
-            contact@savedhurwatrees.org • audit@savedhurwatrees.org
-          </div>
           <a
-            href="https://wa.me/919884029319?text=Hello%21%20I%20would%20like%20to%20connect%20regarding%20Save%20Dhurwa%20Trees."
+            href="https://wa.me/919738391009?text=Hello%21%20I%20would%20like%20to%20connect%20regarding%20Ranchi%20Civic%20Portal."
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 font-mono text-emerald-900 font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
             <MessageCircle className="w-4 h-4 text-emerald-700" />
-            <span>WhatsApp: +91 98840 29319</span>
+            <span>WhatsApp: +91 97383 91009</span>
           </a>
           <a
-            href="tel:+917667597383"
+            href="tel:+919738391009"
             className="p-3 bg-gray-100 hover:bg-gray-200 rounded-xl border border-gray-300 font-mono text-gray-900 font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
             <Phone className="w-4 h-4 text-gray-700" />
-            <span>Admin: +91 76675 97383</span>
+            <span>Call: +91 97383 91009</span>
           </a>
         </div>
         <p className="text-[11px] text-gray-500">

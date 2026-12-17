@@ -123,32 +123,32 @@ export const Footer: React.FC = () => {
               </p>
             </div>
 
-            {/* Coordinator Contacts & WhatsApp */}
+            {/* Portal Contact & WhatsApp */}
             <div className="p-3 bg-[#16382a] rounded-lg border border-[#2d6a4f]/70 text-xs space-y-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
-                Coordinator Helplines
+                Portal Contact &amp; Helpdesk
               </span>
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-400">Primary Admin:</span>
+                  <span className="text-gray-400">Direct Phone:</span>
                   <a
-                    href="tel:+917667597383"
+                    href="tel:+919738391009"
                     className="font-mono text-white font-semibold hover:text-emerald-300 flex items-center gap-1"
                   >
                     <Phone className="w-3 h-3 text-emerald-400" />
-                    <span>+91 76675 97383</span>
+                    <span>+91 97383 91009</span>
                   </a>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-gray-400">WhatsApp Desk:</span>
                   <a
-                    href="https://wa.me/919884029319?text=Hello%21%20I%20would%20like%20to%20connect%20with%20Save%20Dhurwa%20Trees%20team."
+                    href="https://wa.me/919738391009?text=Hello%21%20I%20would%20like%20to%20connect%20regarding%20Ranchi%20Civic%20Portal."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-emerald-300 font-semibold hover:text-emerald-200 flex items-center gap-1"
                   >
                     <MessageCircle className="w-3 h-3 text-emerald-400" />
-                    <span>+91 98840 29319</span>
+                    <span>+91 97383 91009</span>
                   </a>
                 </div>
               </div>

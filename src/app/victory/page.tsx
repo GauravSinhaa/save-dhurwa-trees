@@ -63,8 +63,8 @@ https://save-dhurwa-trees.vercel.app/victory`;
         ? "वैज्ञानिक साक्ष्य डॉसियर एवं शांतिपूर्ण जन-संवाद"
         : "Statutory Evidence Dossier & Lawful Civic Mobilization",
       desc: isHi
-        ? "CPCB के AQI आँकड़ों (118 से 196), FSI वन रिपोर्ट, CAMPA पौधरोपण उत्तरजीविता ऑडिट (16% जीवित) और eBird की 38 पक्षी प्रजातियों का दस्तावेज़ीकरण तैयार किया गया। @hamari.ranchi सहित युवाओं की शांतिपूर्ण पहल और 750+ नागरिकों के हस्ताक्षरों ने इस मुद्दे को मजबूती दी।"
-        : "Citizens synthesized CPCB air quality telemetry (AQI 118 → 196), FSI canopy contraction data, CAMPA sapling survival audits (16% survival), and eBird avian records (38 species at risk) into a verifiable Evidence Dossier, backed by grassroots awareness (@hamari.ranchi) and 750+ petition signatories.",
+        ? "CPCB के AQI आँकड़ों (118 से 196), FSI वन रिपोर्ट, CAMPA पौधरोपण उत्तरजीविता ऑडिट (16% जीवित) और eBird की 38 पक्षी प्रजातियों का दस्तावेज़ीकरण तैयार किया गया। शांतिपूर्ण नागरिक पहल और 750+ नागरिकों के हस्ताक्षरों ने इस मुद्दे को मजबूती दी।"
+        : "Citizens synthesized CPCB air quality telemetry (AQI 118 → 196), FSI canopy contraction data, CAMPA sapling survival audits (16% survival), and eBird avian records (38 species at risk) into a verifiable Evidence Dossier, supported by 750+ petition signatories.",
       tag: isHi ? "नागरिक सहभागिता" : "Civic Evidence & Consensus",
     },
     {

@@ -201,20 +201,20 @@ export default function RanchiBloodBankDashboardPage() {
       return {
         dot: "bg-emerald-500",
         cls: "text-emerald-900 bg-emerald-50 border-emerald-200",
-        label: isHi ? `पोर्टल अपडेट: ${age} (${ts})` : `Portal Updated: ${age} • ${ts}`,
+        label: isHi ? `e-RaktKosh अपडेट: ${age} (${ts})` : `e-RaktKosh Updated: ${age} • ${ts}`,
       };
     }
     if (c.freshnessTier === "AGING") {
       return {
         dot: "bg-amber-500",
         cls: "text-amber-900 bg-amber-50 border-amber-200",
-        label: isHi ? `${age} (${ts}) • कॉल करें` : `Updated ${age} • ${ts} (Call Desk)`,
+        label: isHi ? `e-RaktKosh: ${age} (${ts}) • कॉल करें` : `e-RaktKosh: ${age} • ${ts} (Call Desk)`,
       };
     }
     return {
       dot: "bg-rose-500",
       cls: "text-rose-900 bg-rose-50 border-rose-200",
-      label: isHi ? `पुराना (${age}) • कॉल आवश्यक` : `Portal Stale (${age}) • Must Call`,
+      label: isHi ? `e-RaktKosh पुराना (${age}) • कॉल आवश्यक` : `e-RaktKosh Stale (${age}) • Must Call`,
     };
   };
 
@@ -634,14 +634,32 @@ export default function RanchiBloodBankDashboardPage() {
                           )}
                         </div>
 
-                        {/* Live e-RaktKosh Units Breakdown */}
+                        {/* Phones + Live e-RaktKosh Units Breakdown */}
+                        {c.phones.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span className="font-bold text-gray-600">
+                              {isHi ? "संपर्क:" : "Desk Phone:"}
+                            </span>
+                            {c.phones.slice(0, 2).map((ph) => (
+                              <a
+                                key={ph}
+                                href={`tel:${ph}`}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 font-mono font-bold transition-colors"
+                              >
+                                <Phone className="w-3 h-3" />
+                                <span>{ph}</span>
+                              </a>
+                            ))}
+                          </div>
+                        )}
+
                         <div className="rounded-2xl bg-gray-50 border border-gray-200/80 p-3 space-y-2">
                           <div className="flex items-center justify-between gap-2 text-[11px]">
                             <span className="font-bold text-gray-700">
                               {isHi ? activeComponentMeta.hi : activeComponentMeta.en}
                             </span>
                             <span className="text-gray-500 font-mono text-[10px]">
-                              {c.lastUpdated}
+                              e-RaktKosh: {c.lastUpdated}
                             </span>
                           </div>
 
