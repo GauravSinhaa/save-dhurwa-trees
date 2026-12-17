@@ -99,15 +99,15 @@ const RANCHI_TICKER_ITEMS: TickerItem[] = [
   },
   {
     id: "ranchi-lifestyle-events",
-    tagEn: "LIFESTYLE & EVENTS",
+    tagEn: "LIFESTYLE & OPENING SOON",
     tagHi: "राँची लाइफस्टाइल",
     tagStyle: "bg-lime-400 text-gray-950",
     textEn:
-      "Winter Magic Fiesta (16–31 Dec across Central Ranchi), Jharcraft Expo at Morabadi (22 Dec–4 Jan), Jagannathpur Pond upgrade & Patratu 25-acre expansion.",
+      "Nine Ponds (4.5-acre nature sanctuary with 9 ponds, yoga, café & live BBQ) opening soon in Chuttu • Winter Magic Fiesta (16–31 Dec) & Jharcraft Expo at Morabadi (22 Dec–4 Jan).",
     textHi:
-      "राँची लाइफस्टाइल: विंटर मैजिक फिएस्टा (16–31 दिस.), मोराबादी झारक्राफ्ट एक्सपो (22 दिस.–4 जन.), जगन्नाथपुर तालाब व पतरातू विस्तार योजना।",
-    sourceEn: "Source: Jharcraft / NYOOOZ / Dainik Jagran",
-    sourceHi: "स्रोत: झारक्राफ्ट / NYOOOZ / दैनिक जागरण",
+      "राँची लाइफस्टाइल: चुटू में 4.5 एकड़ में 'नाइन पॉन्ड्स' (9 तालाब, योग, कैफे व BBQ) शीघ्र प्रारंभ • विंटर मैजिक फिएस्टा (16–31 दिस.) व झारक्राफ्ट एक्सपो।",
+    sourceEn: "Source: Nine Ponds Chuttu / Jharcraft / NYOOOZ",
+    sourceHi: "स्रोत: नाइन पॉन्ड्स चुटू / झारक्राफ्ट / NYOOOZ",
     href: "/lifestyle",
   },
 ];

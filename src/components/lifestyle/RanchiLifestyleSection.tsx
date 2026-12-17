@@ -11,9 +11,15 @@ import {
   Trees,
   ArrowRight,
   CheckCircle2,
-  Info,
   Compass,
   Ticket,
+  ExternalLink,
+  Phone,
+  Clock,
+  BookOpen,
+  Music,
+  Utensils,
+  Sun,
 } from "lucide-react";
 
 type LifestyleCategory = "all" | "events" | "waterfronts" | "parks";
@@ -36,7 +42,6 @@ interface LifestyleItem {
   sourceHi: string;
   verifiedLabelEn: string;
   verifiedLabelHi: string;
-  href?: string;
 }
 
 const LIFESTYLE_ITEMS: LifestyleItem[] = [
@@ -149,22 +154,22 @@ const LIFESTYLE_ITEMS: LifestyleItem[] = [
     id: "rmc-urban-ponds",
     category: "waterfronts",
     badgeEn: "AMRUT 2.0 & RMC Ponds",
-    badgeHi: "तालाब जीर्णोद्धार",
+    badgeHi: "शहरी तालाब जीर्णोद्धार",
     badgeClass: "bg-cyan-100 text-cyan-900 border-cyan-200",
-    titleEn: "Ranchi Urban Pond Rejuvenation & Walking Tracks",
+    titleEn: "Ranchi Municipal Pond Restoration & Morning Walkways",
     titleHi: "राँची शहरी तालाब जीर्णोद्धार एवं मॉर्निंग वॉक ट्रैक",
-    dateOrStatusEn: "Phased RMC Drives (Pending Full List)",
-    dateOrStatusHi: "चरणबद्ध RMC कार्य (पूर्ण सूची प्रतीक्षित)",
+    dateOrStatusEn: "Ongoing RMC Drives",
+    dateOrStatusHi: "RMC द्वारा निरंतर सुधार कार्य",
     locationEn: "Bada Talab, Karamtoli, Chandwe (Ward 1), Line Tank & Argora Talab",
     locationHi: "बड़ा तालाब, करमटोली, चंदवे (वार्ड 1), लाइन टैंक व अरगोड़ा तालाब",
     summaryEn:
-      "Ongoing municipal desilting, ghat repair, anti-encroachment wetland protection, and morning-walk pathways. Specific '9 upcoming ponds' municipal opening list awaits official RMC Gazette/tender publication.",
+      "Active municipal desilting, ghat upkeep, anti-encroachment wetland protection, and morning-walk corridors upgrading Ranchi's traditional waterbodies.",
     summaryHi:
-      "नियमित गाद निकासी, घाट सुधार व मॉर्निंग वॉक पाथवे। '9 नए/पुनर्विकसित तालाबों के उद्घाटन' की आधिकारिक वार्ड सूची व तिथि RMC अधिसूचना जारी होने पर यहाँ जोड़ी जाएगी।",
-    sourceEn: "Source: Prabhat Khabar / Times of India / AMRUT 2.0",
-    sourceHi: "स्रोत: प्रभात खबर / टाइम्स ऑफ इंडिया / AMRUT 2.0",
-    verifiedLabelEn: "Partially Verified — See Note",
-    verifiedLabelHi: "आंशिक सत्यापित — नीचे देखें",
+      "प्रमुख शहरी तालाबों की नियमित सफाई, घाट सुधार, अतिक्रमण-रोधी संरक्षण और मॉर्निंग वॉक कॉरिडोर का सुदृढ़ीकरण।",
+    sourceEn: "Source: Prabhat Khabar / Times of India",
+    sourceHi: "स्रोत: प्रभात खबर / टाइम्स ऑफ इंडिया",
+    verifiedLabelEn: "Press Verified",
+    verifiedLabelHi: "समाचार सत्यापित",
   },
   {
     id: "patratu-lake-expansion",
@@ -241,6 +246,38 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
     { id: "parks", labelEn: "Parks & Getaways", labelHi: "पार्क व पर्यटन", icon: Trees },
   ];
 
+  const showNinePondsSpotlight =
+    activeCategory === "all" ||
+    activeCategory === "waterfronts" ||
+    activeCategory === "parks";
+
+  const ninePondsPillars = [
+    {
+      img: "/images/nine-ponds/wellness-yoga.jpg",
+      icon: Sun,
+      titleEn: "Sunrise Yoga & Trails (6:00–9:30 AM)",
+      titleHi: "प्रातः योग, ध्यान व रनिंग ट्रैक (6:00–9:30 AM)",
+      descEn: "Mindfulness decks, 9-pond jogging/cycling loops & pet-friendly lawns",
+      descHi: "तालाब किनारे योग डेक, रनिंग/साइकिलिंग पाथ एवं पेट-फ्रेंडली लॉन",
+    },
+    {
+      img: "/images/nine-ponds/food-bbq.jpg",
+      icon: Utensils,
+      titleEn: "Ghar-Jaisa Café & Live BBQ (9:30 AM–10:30 PM)",
+      titleHi: "देसी स्वाद कैफे व लाइव BBQ (9:30 AM–10:30 PM)",
+      descEn: "Triangle parathas, aloo bhujiya, Indian thalis, burgers & charcoal grill",
+      descHi: "त्रिकोण पराठा, आलू भुजिया, देसी थाली, कैफे और संध्या लाइव बारबेक्यू",
+    },
+    {
+      img: "/images/nine-ponds/evening-music.jpg",
+      icon: Music,
+      titleEn: "Acoustic Nights, Art & Train-View Edge",
+      titleHi: "अकूस्टिक संगीत, कला एवं सुरक्षित ट्रेन-व्यू",
+      descEn: "Unplugged evenings, sunset stargazing, camping & safe railway lookout",
+      descHi: "लैंटर्न शाम, संगीत, कला कार्यशालाएँ एवं सुरक्षित रेलवे लुकआउट",
+    },
+  ];
+
   return (
     <div className="bg-white rounded-2xl border border-emerald-200/80 shadow-sm overflow-hidden">
       {/* Header Banner */}
@@ -251,19 +288,19 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {isHi
-                  ? "राँची लाइफस्टाइल • उत्सव, हरित स्थल एवं जलस्रोत"
-                  : "Ranchi Lifestyle • Positive Events, Green Spaces & Waterbodies"}
+                  ? "राँची लाइफस्टाइल • नए गंतव्य, उत्सव एवं जलस्रोत"
+                  : "Ranchi Lifestyle • New Destinations, Events & Waterbodies"}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               {isHi
-                ? "राँची के आगामी उत्सव, नए पर्यटन स्थल एवं तालाब पुनर्जीवन"
-                : "Upcoming Ranchi Events, Waterfronts & Rejuvenated Green Spaces"}
+                ? "नाइन पॉन्ड्स (चुटू) — शीघ्र प्रारंभ, राँची के उत्सव एवं हरित स्थल"
+                : "Nine Ponds (Chuttu) — Opening Soon, Upcoming Ranchi Events & Green Spaces"}
             </h2>
             <p className="text-sm text-emerald-100/90 leading-relaxed">
               {isHi
-                ? "गंभीर नागरिक डैशबोर्ड्स से अलग एक समर्पित अनुभाग — जहाँ शहर के सकारात्मक मेले, सप्ताहांत पर्यटन, और तालाब-पार्क सुधार से जुड़ी सत्यापित खबरें मिलेंगी।"
-                : "A dedicated lifestyle hub alongside our civic data dashboards—highlighting verified city festivals, winter marathons, lakefront upgrades, and urban pond restoration."}
+                ? "गंभीर नागरिक डैशबोर्ड्स से अलग एक समर्पित अनुभाग — चुटू में खुलने जा रहे 4.5 एकड़ 'नाइन पॉन्ड्स' नेचर सैंक्चुअरी सहित शहर के उत्सव, पर्यटन और तालाब पुनर्जीवन की सत्यापित झलक।"
+                : "A dedicated Ranchi Lifestyle hub alongside our civic trackers—spotlighting Nine Ponds opening soon in Chuttu alongside city festivals, marathons, and waterfront upgrades."}
             </p>
           </div>
 
@@ -301,8 +338,162 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
         </div>
       </div>
 
-      {/* Cards Grid */}
-      <div className="p-6 sm:p-8 space-y-6 bg-[#fbfaf5]/60">
+      {/* Content Area */}
+      <div className="p-6 sm:p-8 space-y-7 bg-[#fbfaf5]/60">
+        {/* FLAGSHIP SPOTLIGHT: NINE PONDS CHUTTU */}
+        {showNinePondsSpotlight && (
+          <div className="rounded-2xl overflow-hidden border-2 border-amber-300/80 bg-gradient-to-br from-[#0f291e] via-[#173b2c] to-[#1d4534] text-white shadow-lg">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Hero Photo Side */}
+              <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[280px]">
+                <img
+                  src="/images/nine-ponds/hero-ponds.jpg"
+                  alt="Nine Ponds Chuttu Ranchi — 4.5-acre nature sanctuary and nine calm ponds"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-gray-950 text-xs font-extrabold shadow-md">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{isHi ? "नया गंतव्य • शीघ्र प्रारंभ" : "OPENING SOON IN RANCHI"}</span>
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+                  <img
+                    src="/images/nine-ponds/logo-emblem.png"
+                    alt="Nine Ponds Crest"
+                    className="w-11 h-11 rounded-full bg-white/95 p-1 shadow-md object-contain shrink-0"
+                  />
+                  <div>
+                    <p className="text-lg font-extrabold tracking-tight text-white leading-tight">
+                      NINE PONDS — CHUTTU
+                    </p>
+                    <p className="text-xs text-amber-200 italic font-medium">
+                      &ldquo;A Little Wild, A Lot of Life.&rdquo;
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details Side */}
+              <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+                      {isHi ? "4.5 एकड़ • 9 इंटरकनेक्टेड तालाब" : "4.5 Acres • 9 Serene Ponds"}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-amber-100">
+                      {isHi
+                        ? "सह-संस्थापक: गौरव सिन्हा एवं पंकज पवन कच्छप"
+                        : "Co-Founders: Gaurav Sinha & Pankaj Pawan Kachhap"}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                    {isHi
+                      ? "नाइन पॉन्ड्स नेचर सैंक्चुअरी एंड सोशल ग्राउंड, चुटू"
+                      : "Nine Ponds — Nature Sanctuary & Social Ground, Chuttu"}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                    {isHi
+                      ? "राँची रिंग रोड के पास चुटू (शहर केंद्र से ~12–14 किमी, बूटी मोड़ से ~8–10 किमी) में 4.5 एकड़ खुले हरित मैदान और 9 शांत तालाबों के बीच एक नया लाइफस्टाइल डेस्टिनेशन तैयार हो रहा है — जहाँ सुबह योग-रनिंग, दिन में ओपन-एयर लाइब्रेरी व देसी कैफे, पौधारोपण, और शाम को लाइव चारकोल BBQ व अकूस्टिक संगीत का अनुभव मिलेगा।"
+                      : "Just ~12–14 km from central Ranchi off Ranchi Ring Road (~8–10 km from Booty More), this 4.5-acre nature sanctuary around nine interconnected ponds brings sunrise yoga & running trails, honest ghar-jaisa khana & live BBQ, an open-air pondside library, community tree-planting, pet-friendly lawns, and twilight acoustic gatherings."}
+                  </p>
+
+                  {/* Quick Key Meta */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs text-emerald-50">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span>
+                        {isHi
+                          ? "चुटू (रिंग रोड के पास), राँची 835217 • मेसरा स्टेशन से ~2.8 किमी"
+                          : "Chuttu (Off Ring Road), Ranchi 835217 (~2.8 km from Mesra Rly Stn)"}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span>
+                        {isHi
+                          ? "वेलनेस: 6:00–9:30 AM • कैफे व BBQ: 9:30 AM–10:30 PM"
+                          : "Wellness: 6:00–9:30 AM • Café & BBQ: 9:30 AM–10:30 PM"}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2 sm:col-span-2">
+                      <BookOpen className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                      <span className="text-emerald-200">
+                        {isHi
+                          ? "सामुदायिक आमंत्रण: ओपन-एयर पॉन्डसाइड लाइब्रेरी हेतु पुस्तक दान करें एवं परिसर में पौधारोपण करें।"
+                          : "Open Community Invite: Donate books for the Pondside Library, plant a tree on the grounds, or bring your pets."}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Experience Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {ninePondsPillars.map((pillar) => {
+                    const PIcon = pillar.icon;
+                    return (
+                      <div
+                        key={pillar.titleEn}
+                        className="rounded-xl overflow-hidden bg-white/10 border border-white/15 flex flex-col"
+                      >
+                        <img
+                          src={pillar.img}
+                          alt={isHi ? pillar.titleHi : pillar.titleEn}
+                          className="w-full h-24 object-cover"
+                        />
+                        <div className="p-2.5 space-y-1">
+                          <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
+                            <PIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span className="line-clamp-1">
+                              {isHi ? pillar.titleHi : pillar.titleEn}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-emerald-100/80 leading-snug line-clamp-2">
+                            {isHi ? pillar.descHi : pillar.descEn}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a
+                    href="https://nine-ponds.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-gray-950 font-bold text-xs shadow-sm transition-colors"
+                  >
+                    <span>{isHi ? "Nine Ponds वेबसाइट देखें" : "Visit Nine Ponds Website"}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://wa.me/919738391009?text=Hi%2C%20saw%20Nine%20Ponds%20on%20Hamari%20Ranchi%20Lifestyle%20and%20would%20like%20to%20enquire%20about%20visiting!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>{isHi ? "WhatsApp / कॉल: 9738391009" : "WhatsApp / Call: +91 9738391009"}</span>
+                  </a>
+                  <a
+                    href="https://maps.app.goo.gl/b8McvN4NMGcPGKog6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/20 transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{isHi ? "Google Maps लोकेशन" : "Google Maps Pin"}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* City Events, Waterfronts & Green Spaces Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredItems.map((item) => (
             <article
@@ -347,32 +538,6 @@ export const RanchiLifestyleSection: React.FC<RanchiLifestyleSectionProps> = ({
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Transparent Verification Note on "9 Ponds Opening Soon" */}
-        <div className="rounded-xl bg-sky-50/90 border border-sky-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
-            <div className="space-y-1 text-xs sm:text-sm text-sky-950">
-              <p className="font-bold">
-                {isHi
-                  ? "RMC तालाब उद्घाटन ('9 तालाब खुलने वाले हैं') — सत्यापन स्थिति"
-                  : "Municipal Pond Openings Tracker ('9 Ponds Opening Soon') — Verification Note"}
-              </p>
-              <p className="text-xs text-sky-900/90 leading-relaxed">
-                {isHi
-                  ? "हम इस पोर्टल पर केवल सत्यापित सरकारी अधिसूचना या विश्वसनीय प्रेस स्रोतों से पुष्ट जानकारी ही प्रकाशित करते हैं। राँची के प्रमुख तालाबों (बड़ा तालाब, करमटोली, जगन्नाथपुर, चंदवे वार्ड 1, लाइन टैंक आदि) का पुनर्विकास सक्रिय है, किंतु विशेष रूप से '9 तालाबों के एक साथ उद्घाटन' की आधिकारिक वार्ड-वार सूची अभी सार्वजनिक रिकॉर्ड में उपलब्ध नहीं है। यदि आपके पास संबंधित RMC/अखबारी सूचना या वार्ड विवरण है, तो कृपया साझा करें ताकि हम सभी 9 तालाबों के सटीक नाम और उद्घाटन तिथि यहाँ जोड़ सकें।"
-                  : "To keep this portal strictly accurate, we only publish pond lists backed by official RMC/Government notifications or press sources. Rejuvenation drives at Bada Talab, Karamtoli, Jagannathpur, Chandwe Ward 1, Line Tank & Argora Talab are verified, while a standalone municipal press release naming a specific '9 ponds opening soon' batch is not yet publicly indexed. Know the exact 9 ponds or official notice? Share the ward/locality details so we can verify and publish every name cleanly."}
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/report"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shrink-0 self-start sm:self-center transition-colors"
-          >
-            <span>{isHi ? "वार्ड/तालाब विवरण भेजें" : "Submit Ward Notice"}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
       </div>
     </div>

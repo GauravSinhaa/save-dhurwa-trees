@@ -39,11 +39,11 @@ export default function RanchiLifestylePage() {
             <Trees className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             <div className="text-xs text-gray-700 leading-relaxed">
               <strong className="text-gray-900 block mb-0.5">
-                {isHi ? "हरित शहर, बेहतर जीवन" : "Why a Lifestyle Section on a Civic Portal?"}
+                {isHi ? "हरित शहर, बेहतर जीवन" : "Nine Ponds (Chuttu) & Ranchi Lifestyle"}
               </strong>
               {isHi
-                ? "हमारा मानना है कि केवल समस्याएँ उठाना ही नहीं, बल्कि राँची के सकारात्मक आयोजनों, स्वच्छ तालाबों और हरित सार्वजनिक स्थलों का उत्सव मनाना भी नागरिकों को जोड़ता है।"
-                : "Celebrating what works in Ranchi—community runs, local craft fairs, clean lakefronts, and protected trees—keeps citizens engaged constructively without crowding urgent health or tree alerts."}
+                ? "हमारा मानना है कि केवल समस्याएँ उठाना ही नहीं, बल्कि चुटू के आगामी 'नाइन पॉन्ड्स' जैसे प्रकृति-आधारित स्थलों, सकारात्मक आयोजनों और हरित सार्वजनिक स्थलों का उत्सव मनाना भी नागरिकों को जोड़ता है।"
+                : "From upcoming nature-led destinations like Nine Ponds in Chuttu (Co-founded by Gaurav Sinha & Pankaj Pawan Kachhap) to seasonal fairs and lakefront walks, celebrating Ranchi's green spaces unites citizens constructively."}
             </div>
           </div>
           <div className="bg-white rounded-xl border border-sky-200 p-4 flex items-start gap-3">
