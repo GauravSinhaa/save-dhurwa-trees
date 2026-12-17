@@ -18,11 +18,9 @@ import {
   Download,
   Clock,
   CheckCircle2,
-  Building2,
   HeartPulse,
   ArrowLeft,
   X,
-  FileText,
 } from "lucide-react";
 
 type TabId = "directory" | "map" | "rates" | "audit";
@@ -37,10 +35,13 @@ export default function RanchiBloodBankDashboardPage() {
   const [activeTab, setActiveTab] = useState<TabId>("directory");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
-  const [groupFilter, setGroupFilter] = useState<string>("ALL");
+  const [hoursFilter, setHoursFilter] = useState<string>("ALL");
   const [componentFilter, setComponentFilter] = useState<string>("ALL");
+  const [showSamplePreview, setShowSamplePreview] = useState(false);
   const [selectedMapId, setSelectedMapId] = useState<string>(centres[0].id);
   const [modalCentre, setModalCentre] = useState<BloodBankRecord | null>(null);
+
+  const verifiedDateLabel = bloodBankData.metadata.last_updated;
 
   const filteredCentres = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -50,7 +51,8 @@ export default function RanchiBloodBankDashboardPage() {
         const hay = `${c.name_en} ${c.name_hi} ${c.area} ${c.address}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
-      if (groupFilter !== "ALL" && !(c.demo_stock[groupFilter] > 0)) return false;
+      if (hoursFilter === "24x7" && !c.open_24x7) return false;
+      if (hoursFilter === "DAY" && c.open_24x7) return false;
       if (componentFilter === "FreeThal" && !c.free_thalassemia) return false;
       if (
         componentFilter !== "ALL" &&
@@ -61,12 +63,7 @@ export default function RanchiBloodBankDashboardPage() {
       }
       return true;
     });
-  }, [centres, searchQuery, categoryFilter, groupFilter, componentFilter]);
-
-  const sortedByFreshness = useMemo(
-    () => [...centres].sort((a, b) => a.demo_sync_hours_ago - b.demo_sync_hours_ago),
-    [centres]
-  );
+  }, [centres, searchQuery, categoryFilter, hoursFilter, componentFilter]);
 
   const handleExportCsv = () => {
     downloadCsv(
@@ -100,25 +97,18 @@ export default function RanchiBloodBankDashboardPage() {
     );
   };
 
-  const getFreshnessMeta = (hrs: number) => {
-    if (hrs <= 2.5) {
+  const getDeskStatusMeta = (open24x7: boolean) => {
+    if (open24x7) {
       return {
-        dot: "bg-emerald-400",
+        dot: "bg-emerald-500",
         text: "text-emerald-800 bg-emerald-50 border-emerald-200",
-        label: isHi ? `${hrs} घंटे पहले (डेमो)` : `Synced ${hrs}h ago (Demo)`,
-      };
-    }
-    if (hrs <= 12) {
-      return {
-        dot: "bg-amber-400",
-        text: "text-amber-900 bg-amber-50 border-amber-200",
-        label: isHi ? `${hrs} घंटे पहले • कॉल करें` : `Synced ${hrs}h ago • Call Desk`,
+        label: isHi ? "24×7 आपातकालीन डेस्क" : "24×7 Emergency Desk",
       };
     }
     return {
-      dot: "bg-rose-500",
-      text: "text-rose-900 bg-rose-50 border-rose-200",
-      label: isHi ? `${hrs} घंटे पुराना • कॉल आवश्यक` : `Stale (${hrs}h) • Must Call`,
+      dot: "bg-amber-500",
+      text: "text-amber-900 bg-amber-50 border-amber-200",
+      label: isHi ? "दैनिक समय • पहले कॉल करें" : "Day Hours • Call First",
     };
   };
 
@@ -206,10 +196,10 @@ export default function RanchiBloodBankDashboardPage() {
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                <strong>{isHi ? "आपातकालीन सावधानी:" : "Emergency Verification Notice:"}</strong>{" "}
+                <strong>{isHi ? "आपातकालीन सत्यापन सूचना:" : "Emergency Verification Notice:"}</strong>{" "}
                 {isHi
-                  ? "नीचे दिए गए पते और फोन नंबर आधिकारिक/सार्वजनिक स्रोतों से सत्यापित हैं, परंतु दिखाया गया यूनिट स्टॉक उदाहरण (डेमो) है। किसी भी अस्पताल जाने से पहले सीधे फ़ोन पर कॉल करें या e-RaktKosh पर लाइव स्टॉक जाँचें।"
-                  : "Addresses and desk phone numbers are verified from Ranchi/JSACS records, while displayed unit counts are illustrative baseline snapshots showing freshness tracking. Always call the blood bank desk or check e-RaktKosh live before travelling."}
+                  ? `पते, फ़ोन नंबर, लाइसेंस प्राप्त रक्त-घटक और NBTC 2022 शुल्क सीमा आधिकारिक/सार्वजनिक अभिलेखों से सत्यापित हैं (निर्देशिका सत्यापन: ${verifiedDateLabel})। किसी भ्रम से बचने के लिए यहाँ अनुमानित स्टॉक संख्याएँ नहीं दिखाई गई हैं—अस्पताल जाने से पहले सीधे फ़ोन करें या e-RaktKosh पर लाइव यूनिट जाँचें।`
+                  : `Addresses, helpline numbers, licensed blood components, and NBTC 2022 fee ceilings are verified public records (Directory verified: ${verifiedDateLabel}). Real-time bag inventory changes hourly and is intentionally not simulated on citizen cards—always call the desk or verify live units on e-RaktKosh before travelling.`}
               </p>
             </div>
           </div>
@@ -281,7 +271,7 @@ export default function RanchiBloodBankDashboardPage() {
             },
             {
               id: "audit" as TabId,
-              label: isHi ? "अपडेट ऑडिट व हेल्पलाइन" : "Freshness Audit & Helplines",
+              label: isHi ? "e-RaktKosh लाइव सिंक व हेल्पलाइन" : "e-RaktKosh Live Sync & Helplines",
               icon: HeartPulse,
             },
           ].map((tab) => {
@@ -343,22 +333,16 @@ export default function RanchiBloodBankDashboardPage() {
 
                 <div>
                   <label className="block text-[11px] font-bold text-gray-600 mb-1">
-                    {isHi ? "ब्लड ग्रुप (डेमो फ़िल्टर)" : "Blood Group (Demo Filter)"}
+                    {isHi ? "संचालन समय / उपलब्धता" : "Operating Hours"}
                   </label>
                   <select
-                    value={groupFilter}
-                    onChange={(e) => setGroupFilter(e.target.value)}
+                    value={hoursFilter}
+                    onChange={(e) => setHoursFilter(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-300 text-xs focus:ring-2 focus:ring-rose-600"
                   >
-                    <option value="ALL">All Blood Groups</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A- (Rare)</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B- (Rare)</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O- (Universal Donor)</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB- (Rare)</option>
+                    <option value="ALL">{isHi ? "सभी समय" : "All Operating Hours"}</option>
+                    <option value="24x7">{isHi ? "केवल 24×7 आपातकालीन डेस्क" : "24×7 Emergency Desk Only"}</option>
+                    <option value="DAY">{isHi ? "दिन के कार्य घंटे (पहले कॉल करें)" : "Day Hours Only (Call First)"}</option>
                   </select>
                 </div>
 
@@ -386,8 +370,13 @@ export default function RanchiBloodBankDashboardPage() {
                     ? `${centres.length} में से ${filteredCentres.length} ब्लड केंद्र प्रदर्शित`
                     : `Showing ${filteredCentres.length} of ${centres.length} Licensed Ranchi Blood Centres`}
                 </span>
-                <span className="text-[11px] text-gray-500">
-                  Sample stock counts shown • Tap Call or Verify on e-RaktKosh for live units
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-gray-500">
+                  <Clock className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>
+                    {isHi
+                      ? `सत्यापित निर्देशिका (${verifiedDateLabel}) • लाइव यूनिट जानने के लिए कॉल करें या e-RaktKosh देखें`
+                      : `Directory Verified (${verifiedDateLabel}) • Call Desk or Check e-RaktKosh for Live Units`}
+                  </span>
                 </span>
               </div>
             </div>
@@ -395,7 +384,7 @@ export default function RanchiBloodBankDashboardPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {filteredCentres.map((c) => {
                 const cat = getCategoryBadge(c.category);
-                const fresh = getFreshnessMeta(c.demo_sync_hours_ago);
+                const desk = getDeskStatusMeta(c.open_24x7);
                 return (
                   <div
                     key={c.id}
@@ -409,10 +398,10 @@ export default function RanchiBloodBankDashboardPage() {
                           {cat.label}
                         </span>
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${fresh.text}`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${desk.text}`}
                         >
-                          <span className={`w-2 h-2 rounded-full ${fresh.dot}`}></span>
-                          {fresh.label}
+                          <span className={`w-2 h-2 rounded-full ${desk.dot}`}></span>
+                          {desk.label}
                         </span>
                       </div>
 
@@ -444,26 +433,13 @@ export default function RanchiBloodBankDashboardPage() {
                         )}
                       </div>
 
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-semibold text-gray-500 block">
-                          Illustrative Stock Snapshot (Demo):
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {Object.entries(c.demo_stock)
-                            .filter(([grp]) => groupFilter === "ALL" || grp === groupFilter)
-                            .map(([grp, cnt]) => (
-                              <span
-                                key={grp}
-                                className={`px-2 py-0.5 rounded-lg border text-[11px] font-mono ${
-                                  cnt === 0
-                                    ? "border-gray-200 text-gray-400 bg-gray-50"
-                                    : "border-rose-200 text-rose-950 bg-rose-50/70 font-bold"
-                                }`}
-                              >
-                                {grp}: {cnt}
-                              </span>
-                            ))}
-                        </div>
+                      <div className="rounded-2xl bg-gray-50 border border-gray-200/80 p-3 space-y-1.5 text-[11px] text-gray-600">
+                        <p className="leading-snug text-gray-700 font-medium">{c.address}</p>
+                        <p className="text-[11px] text-rose-800 font-semibold">
+                          {isHi
+                            ? "लाइव रक्त यूनिट (बैग) हर घंटे बदलती हैं — जाने से पहले कॉल करें।"
+                            : "Live bag counts change hourly — call desk or check e-RaktKosh for current units."}
+                        </p>
                       </div>
                     </div>
 
@@ -569,45 +545,104 @@ export default function RanchiBloodBankDashboardPage() {
           </div>
         )}
 
-        {/* TAB 4: FRESHNESS AUDIT & CAMPS */}
+        {/* TAB 4: LIVE SYNC PROPOSAL & HELPLINES */}
         {activeTab === "audit" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm space-y-4">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
-                  Civic Accountability Metric (Demo)
+                  {isHi ? "नागरिक–प्रशासन सुधार प्रस्ताव" : "Governance & Citizen Data Proposal"}
                 </span>
                 <h2 className="text-lg font-extrabold text-gray-900">
-                  Stock Synchronization Freshness Benchmark
+                  {isHi
+                    ? "रक्त यूनिट (बैग) विवरण और लाइव e-RaktKosh एकीकरण"
+                    : "Understanding Blood Unit Counts & Live e-RaktKosh Sync"}
                 </h2>
                 <p className="text-xs text-gray-600 leading-relaxed">
-                  Monitoring update lag across Ranchi centres highlights stale entries on e-RaktKosh so health authorities can tighten daily reporting compliance.
+                  {isHi
+                    ? "ब्लड बैंकों में दिखने वाले अंक (जैसे A+: 7 यूनिट) उस ब्लड ग्रुप के उपलब्ध जाँच किए गए रक्त बैग (1 यूनिट ≈ 350–450 मिली) दर्शाते हैं—जो Whole Blood, PRBC या प्लेटलेट्स के रूप में अलग-अलग होते हैं।"
+                    : "When viewing blood bank availability (for example, A+: 7 units), each number represents the count of tested blood bags (1 unit ≈ 350–450 ml) currently available for that group and specific component (Whole Blood, PRBC, Platelets, or FFP)."}
                 </p>
               </div>
 
-              <div className="space-y-3 text-xs">
-                {sortedByFreshness.map((c) => {
-                  const pct = Math.max(8, Math.round(100 - (c.demo_sync_hours_ago / 24) * 90));
-                  const barCls =
-                    c.demo_sync_hours_ago <= 2.5
-                      ? "bg-emerald-600"
-                      : c.demo_sync_hours_ago <= 12
-                      ? "bg-amber-500"
-                      : "bg-rose-600";
-                  return (
-                    <div key={c.id} className="space-y-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-gray-900 truncate">{c.name_en}</span>
-                        <span className="font-mono text-gray-500 shrink-0">
-                          {c.demo_sync_hours_ago}h ago
-                        </span>
-                      </div>
-                      <div className="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
-                        <div className={`h-full ${barCls} rounded-full`} style={{ width: `${pct}%` }} />
-                      </div>
+              <div className="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 space-y-2 text-xs text-rose-950">
+                <div className="font-bold">
+                  {isHi
+                    ? "राँची के 11 केंद्रों के लिए प्रस्तावित लाइव सिंक मानक:"
+                    : "Proposed Live Sync Standard for Ranchi's 11 Licensed Centres:"}
+                </div>
+                <ul className="space-y-1.5 text-rose-900/90 list-disc pl-4">
+                  <li>
+                    <strong>{isHi ? "≤ 2 घंटे:" : "≤ 2 hours:"}</strong>{" "}
+                    {isHi
+                      ? "रीयल-टाइम e-RaktKosh अपडेट (हरा संकेत)"
+                      : "Freshly synchronized on e-RaktKosh (Green status)"}
+                  </li>
+                  <li>
+                    <strong>{isHi ? "2–12 घंटे:" : "2–12 hours:"}</strong>{" "}
+                    {isHi
+                      ? "मध्यम अंतराल — जाने से पहले फ़ोन पुष्टि आवश्यक"
+                      : "Moderate lag — desk phone confirmation required"}
+                  </li>
+                  <li>
+                    <strong>{isHi ? "> 12 घंटे:" : "> 12 hours:"}</strong>{" "}
+                    {isHi
+                      ? "पुराना डेटा चेतावनी — JSACS दैनिक रिपोर्टिंग अनुपालन हेतु"
+                      : "Stale alert — flagged for daily JSACS / Civil Surgeon compliance"}
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-1 space-y-3">
+                <button
+                  onClick={() => setShowSamplePreview((prev) => !prev)}
+                  className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-bold border border-gray-200 transition-colors"
+                >
+                  {showSamplePreview
+                    ? isHi
+                      ? "नमूना लेआउट छुपाएँ"
+                      : "Hide Sample Live-Feed Layout"
+                    : isHi
+                    ? "प्रस्तावित लाइव यूनिट लेआउट (नमूना देखें)"
+                    : "Preview Proposed Live-Feed Layout (Sample Only)"}
+                </button>
+
+                {showSamplePreview && (
+                  <div className="rounded-2xl border border-dashed border-amber-400 bg-amber-50/60 p-4 space-y-3 text-xs">
+                    <div className="font-bold text-amber-950">
+                      {isHi
+                        ? "⚠️ केवल लेआउट नमूना (वास्तविक अस्पताल स्टॉक नहीं):"
+                        : "⚠️ Sample Layout Only — Not Live Hospital Inventory:"}
                     </div>
-                  );
-                })}
+                    <p className="text-[11px] text-amber-900">
+                      {isHi
+                        ? "सरकारी API जुड़ने पर प्रत्येक केंद्र के कार्ड में घटक के अनुसार उपलब्ध बैग की संख्या इस प्रकार दिखेगी:"
+                        : "Once connected to an official JSACS / e-RaktKosh API feed, each centre will show verified bag counts per component with exact timestamps:"}
+                    </p>
+                    <div className="space-y-2.5">
+                      {centres.slice(0, 2).map((c) => (
+                        <div key={c.id} className="bg-white rounded-xl border border-amber-200 p-3 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-gray-900 truncate">{c.name_en}</span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                              Sample Sync Timestamp
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {Object.entries(c.demo_stock).map(([grp, cnt]) => (
+                              <span
+                                key={grp}
+                                className="px-2 py-0.5 rounded-lg border border-gray-200 bg-gray-50 text-[11px] font-mono text-gray-800"
+                              >
+                                <strong>{grp}</strong>: {cnt} {cnt === 1 ? "unit" : "units"}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -734,20 +769,17 @@ export default function RanchiBloodBankDashboardPage() {
                 </p>
               </div>
 
-              <div className="bg-gray-50 rounded-2xl border border-gray-200 p-4 space-y-2">
-                <div className="font-bold text-gray-900">
-                  Illustrative Stock Snapshot (Demo Only — Call Before Visit):
+              <div className="bg-rose-50/70 rounded-2xl border border-rose-200 p-4 space-y-2">
+                <div className="font-bold text-rose-950">
+                  {isHi
+                    ? "अस्पताल जाने से पहले लाइव रक्त उपलब्धता कैसे जाँचें:"
+                    : "How to Confirm Live Blood Units Before Travelling:"}
                 </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {Object.entries(modalCentre.demo_stock).map(([g, n]) => (
-                    <div
-                      key={g}
-                      className="p-2 rounded-xl bg-white border border-gray-200 text-center font-mono"
-                    >
-                      <b>{g}</b>: {n}
-                    </div>
-                  ))}
-                </div>
+                <p className="text-rose-900/90 leading-relaxed">
+                  {isHi
+                    ? "रक्त की उपलब्धता यूनिट (बैग, लगभग 350–450 मिली प्रति यूनिट) और घटक (Whole Blood, PRBC, Platelets, FFP) के अनुसार हर घंटे बदलती है। गलत जानकारी से बचने के लिए सीधे ऊपर दिए हेल्पलाइन नंबर पर कॉल करें या e-RaktKosh पोर्टल पर लाइव यूनिट जाँचें।"
+                    : "Availability changes hourly by both blood group and component (Whole Blood, PRBC, Platelets, FFP), measured in tested units (1 unit ≈ 350–450 ml bag). Always call the desk helpline above or check e-RaktKosh live to confirm exact cross-matchable units before travelling."}
+                </p>
               </div>
 
               <p className="text-gray-600">{modalCentre.notes}</p>
